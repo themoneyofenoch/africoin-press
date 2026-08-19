@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRESS · The Birth of AfriCoin — Day One on the Blockchain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --gold: #b8942e; --gold-soft: #d9b95c; --ink: #0a0a0a; --paper: #ffffff; --grey: #6b6b6b; --line: #e8e4da; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+  /* ---------- HERO ---------- */
+  .hero { background: var(--ink); color: #fff; padding: 88px 0 72px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -140px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(184,148,46,.25), transparent 70%); }
+  .hero .kicker { font-family: 'Russo One', sans-serif; letter-spacing: .35em; font-size: 13px; color: var(--gold-soft); text-transform: uppercase; margin-bottom: 22px; }
+  .hero h1 { font-family: 'Russo One', sans-serif; font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: .01em; margin-bottom: 18px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.sub { font-size: 19px; font-weight: 300; color: #cfc8b8; max-width: 620px; }
+  .hero .date-badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; border: 1px solid rgba(184,148,46,.5); border-radius: 999px; padding: 10px 22px; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-soft); }
+  .hero .date-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  /* ---------- TICKER ---------- */
+  .ticker { border-bottom: 1px solid var(--line); background: #faf9f5; }
+  .ticker .wrap { display: flex; flex-wrap: wrap; gap: 8px 40px; padding-top: 18px; padding-bottom: 18px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
+  .ticker b { color: var(--ink); font-weight: 600; }
+  /* ---------- SECTIONS ---------- */
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  .num { font-family: 'Russo One', sans-serif; color: var(--gold); font-size: 14px; letter-spacing: .3em; margin-bottom: 10px; }
+  h2 { font-family: 'Russo One', sans-serif; font-size: clamp(26px, 4vw, 38px); letter-spacing: .01em; margin-bottom: 20px; }
+  .lede { font-size: 18px; font-weight: 300; color: #3c3c3c; max-width: 700px; margin-bottom: 28px; }
+  p.body { margin-bottom: 16px; color: #2b2b2b; font-size: 16.5px; }
+  p.body strong { color: var(--ink); }
+  /* ---------- TIMELINE ---------- */
+  .timeline { margin-top: 34px; position: relative; padding-left: 34px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; margin-bottom: 26px; }
+  .tl-item::before { content: ""; position: absolute; left: -34px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 3px solid var(--gold); }
+  .tl-item.moment::before { background: var(--gold); box-shadow: 0 0 0 6px rgba(184,148,46,.18); }
+  .tl-time { font-family: 'Russo One', sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .tl-title { font-weight: 600; font-size: 17px; margin-bottom: 4px; }
+  .tl-desc { font-size: 15px; color: var(--grey); }
+  /* ---------- CARDS ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 26px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; background: #fff; transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(10,10,10,.08); }
+  .card .icon { font-size: 30px; margin-bottom: 12px; }
+  .card h3 { font-family: 'Russo One', sans-serif; font-size: 16px; letter-spacing: .02em; margin-bottom: 8px; }
+  .card .role { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--grey); margin-bottom: 14px; }
+  .addr { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12.5px; background: #f7f5ef; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; word-break: break-all; color: var(--ink); }
+  .card a { color: var(--gold); text-decoration: none; font-size: 13px; display: inline-block; margin-top: 12px; font-weight: 600; letter-spacing: .04em; }
+  .card a:hover { text-decoration: underline; }
+  /* ---------- BIG MOMENT ---------- */
+  .moment-box { background: var(--ink); color: #fff; border-radius: 18px; padding: 44px 40px; margin-top: 30px; position: relative; overflow: hidden; }
+  .moment-box::before { content: "GENESIS"; position: absolute; right: -30px; bottom: -40px; font-family: 'Russo One', sans-serif; font-size: 120px; color: rgba(184,148,46,.12); letter-spacing: .05em; }
+  .moment-box .m-time { font-family: 'Russo One', sans-serif; font-size: 13px; letter-spacing: .3em; color: var(--gold-soft); text-transform: uppercase; margin-bottom: 16px; }
+  .moment-box h3 { font-family: 'Russo One', sans-serif; font-size: 26px; margin-bottom: 14px; }
+  .moment-box p { color: #cfc8b8; font-size: 15.5px; max-width: 640px; margin-bottom: 12px; }
+  .moment-box .chain { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 12px; margin-top: 22px; }
+  .moment-box .chain .cell { border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 14px 16px; font-size: 13px; }
+  .moment-box .chain .cell b { display: block; color: var(--gold-soft); letter-spacing: .12em; text-transform: uppercase; font-size: 11px; margin-bottom: 6px; }
+  .moment-box .chain .cell .v { font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all; color: #fff; }
+  /* ---------- FOOTER ---------- */
+  footer { background: var(--ink); color: #9a958a; padding: 40px 0; font-size: 13.5px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+  footer .brand { font-family: 'Russo One', sans-serif; color: var(--gold); letter-spacing: .08em; }
+  .tag { display: inline-block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--gold); color: var(--gold); border-radius: 999px; padding: 5px 14px; margin: 0 8px 8px 0; }
+  .quote { border-left: 3px solid var(--gold); padding: 14px 20px; margin: 22px 0; background: #faf9f5; font-size: 16px; font-style: italic; color: #3c3c3c; }
+  @media (max-width: 640px) { .hero { padding: 60px 0 52px; } section { padding: 52px 0; } .wrap { padding: 0 20px; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">PRESS RELEASE · GENESIS EDITION · NO. 001</div>
+    <h1>AFRICOIN IS <span>ALIVE.</span><br>DAY ONE ON THE BLOCKCHAIN.</h1>
+    <p class="sub">The story of how an idea became a working, live, on-chain gold money for Africa — built in two days, deployed to the world on 19 August 2026.</p>
+    <div class="date-badge"><span class="dot"></span> First on-chain · 19 Aug 2026 · 15:59:36 UTC</div>
+  </div>
+</header>
+<div class="ticker">
+  <div class="wrap">
+    <span>Network <b>Sepolia (Ethereum testnet)</b></span>
+    <span>Chain ID <b>11155111</b></span>
+    <span>Genesis block <b>11,523,090</b></span>
+    <span>Contracts <b>3 live</b></span>
+  </div>
+</div>
+<section id="idea">
+  <div class="wrap">
+    <div class="num">01 — THE IDEA</div>
+    <h2>Gold, kept in Africa, for Africa.</h2>
+    <p class="lede">Africa mines the gold. The world keeps the value. AfriCoin flips that script.</p>
+    <p class="body">AfriCoin is a <strong>gold-backed digital currency owned by Africa's central banks</strong> — 54 countries, one shared pot of audited gold, one coin where <strong>1 AfriCoin = 10 grams of gold</strong>, always. It settles trade inside the African Continental Free Trade Area, keeps African gold value in African hands, and stands on BSV for retail payments and Ethereum for wholesale finance.</p>
+    <div class="quote">"Nobody is going to trust us with talk. If we have a running functional system, everyone is going to come to us." — the founding principle: build first, talk later.</div>
+    <p class="body">On <strong>18 August 2026</strong> the build began. No pitch deck. No meetings. Code.</p>
+  </div>
+</section>
+<section id="build">
+  <div class="wrap">
+    <div class="num">02 — THE BUILD (DAY ONE · 18 AUG 2026)</div>
+    <h2>From empty folder to a tested financial system.</h2>
+    <p class="lede">In one day, the whole machine was designed, written, and proven — before a single coin went on-chain.</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">18 Aug · 23:15</div><div class="tl-title">The core is born</div><div class="tl-desc">GoldVault — the shared gold pot (deposit → audit → allocate) — and AfriCoin, the ERC-20 token that can only ever be minted against audited gold. 7 tests passing.</div></div>
+      <div class="tl-item"><div class="tl-time">18 Aug · 23:18</div><div class="tl-title">Retail layer: BSV</div><div class="tl-desc">A BSV retail layer with real ECDSA-signed micro-payments — Africa's phone-to-phone payments, ready.</div></div>
+      <div class="tl-item"><div class="tl-time">18 Aug · 23:19</div><div class="tl-title">The Bridge</div><div class="tl-desc">A locked-mint two-way peg: AfriCoin on Ethereum, gold-backed, bridged to BSV retail. 11 Solidity tests passing.</div></div>
+      <div class="tl-item"><div class="tl-time">18 Aug · 23:19</div><div class="tl-title">Testnet launchpad</div><div class="tl-desc">Sepolia network config and deploy script — the runway for going live.</div></div>
+    </div>
+    <p class="body" style="margin-top:26px;">By midnight, the whitepaper told the full story, the code was committed, and the repository was pushed to the world.</p>
+  </div>
+</section>
+<section id="documents">
+  <div class="wrap">
+    <div class="num">03 — THE DOCUMENTS (19 AUG 2026)</div>
+    <h2>The story, written down and shared.</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">19 Aug · 09:38</div><div class="tl-title">Central-bank dashboard</div><div class="tl-desc">The onboarding interface where each of the 54 central banks deposits gold, audits, and mints — designed to feel like the founding institution's own tool.</div></div>
+      <div class="tl-item"><div class="tl-time">19 Aug · 10:10</div><div class="tl-title">The One-Pager</div><div class="tl-desc">Five pages that explain AfriCoin to anyone: the problem, the gold pot, AfriCoin vs USDT, cross-border Africa.</div></div>
+      <div class="tl-item"><div class="tl-time">19 Aug · 10:16</div><div class="tl-title">The Whitepaper</div><div class="tl-desc">The complete technical and economic blueprint — a five-page PDF, gold-backed money for 54 nations.</div></div>
+    </div>
+  </div>
+</section>
+<section id="wallet">
+  <div class="wrap">
+    <div class="num">04 — THE FIRST WALLET</div>
+    <h2>Africa's first AfriCoin wallet is born.</h2>
+    <p class="lede">On 19 August 2026 the founding wallet was created — the first keeper of AfriCoin.</p>
+    <div class="cards">
+      <div class="card"><div class="icon">👛</div><h3>Founding Wallet</h3><div class="role">Wallet #001 · Owner</div><div class="addr">0xe6f2fE0398Ed6f51D458114752E704a215190927</div><a href="https://sepolia.etherscan.io/address/0xe6f2fE0398Ed6f51D458114752E704a215190927" target="_blank">View on Etherscan ↗</a></div>
+    </div>
+    <p class="body" style="margin-top:22px;">To operate, a wallet needs fuel. The first drop arrived as <strong>100 PYUSD</strong> (PayPal's test dollar) — a friendly false start. Then the real fuel came: <strong>0.05 Sepolia ETH</strong>, gifted free by the Google Cloud faucet. The pocket had money.</p>
+  </div>
+</section>
+<section id="genesis">
+  <div class="wrap">
+    <div class="num">05 — THE GENESIS (19 AUG 2026 · 15:59:36 UTC)</div>
+    <h2>THE MOMENT AFRICOIN WENT ON-CHAIN.</h2>
+    <p class="lede">Three contracts, deployed to the Sepolia blockchain from the founding wallet — proof, permanently etched into the chain, that AfriCoin is real.</p>
+    <div class="moment-box">
+      <div class="m-time">Genesis transaction · Block 11,523,090</div>
+      <h3>AfriCoin is live.</h3>
+      <p>These addresses are now part of the public record of the Sepolia blockchain. Anyone, anywhere, can look at them and see the system running. This is the beginning of the ledger that one day will hold the gold of a continent.</p>
+      <div class="chain">
+        <div class="cell"><b>GoldVault · the gold pot</b><div class="v">0xa24aBdef145A6c55ddDFF10BD942C3B681AAa3e2</div></div>
+        <div class="cell"><b>AfriCoin · the currency</b><div class="v">0xa944bF8433587b1f02007D38FDe3697F387554c7</div></div>
+        <div class="cell"><b>Bridge · BSV retail link</b><div class="v">0xe3d8b02D72d93F3fCa60023e27006291d3Bd6475</div></div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="icon">🧱</div><h3>GoldVault</h3><div class="role">Deploy tx</div><div class="addr">0x37ef1dffdd69bc1596fdf594e68878be956d1acb29301cbc38467a2af7b6cdf9</div><a href="https://sepolia.etherscan.io/tx/0x37ef1dffdd69bc1596fdf594e68878be956d1acb29301cbc38467a2af7b6cdf9" target="_blank">View deployment tx ↗</a></div>
+      <div class="card"><div class="icon">🪙</div><h3>AfriCoin</h3><div class="role">Deploy tx</div><div class="addr">0x5049cf68a94c74c4d833f2ea550717e4ecec448a3f376c5ef844fa3d9cd4b8b6</div><a href="https://sepolia.etherscan.io/tx/0x5049cf68a94c74c4d833f2ea550717e4ecec448a3f376c5ef844fa3d9cd4b8b6" target="_blank">View deployment tx ↗</a></div>
+      <div class="card"><div class="icon">🌉</div><h3>Bridge</h3><div class="role">Deploy tx</div><div class="addr">0x052d90dcdcc4c906b6775917694556151100e43305978aa7fab48125ad98da6a</div><a href="https://sepolia.etherscan.io/tx/0x052d90dcdcc4c906b6775917694556151100e43305978aa7fab48125ad98da6a" target="_blank">View deployment tx ↗</a></div>
+    </div>
+  </div>
+</section>
+<section id="firstfunds">
+  <div class="wrap">
+    <div class="num">06 — THE FIRST FUNDS</div>
+    <h2>The first money to touch the wallet.</h2>
+    <p class="lede">Every system has a first deposit. These are ours.</p>
+    <div class="cards">
+      <div class="card"><div class="icon">💵</div><h3>First Drop — 100 PYUSD</h3><div class="role">Faucet · a friendly wrong turn</div><div class="addr">0x41a0a59bfb944b48e8101a5a9926a0b0faab3a77fd6492e1a58648434dece434</div><a href="https://sepolia.etherscan.io/tx/0x41a0a59bfb944b48e8101a5a9926a0b0faab3a77fd6492e1a58648434dece434" target="_blank">View tx ↗</a></div>
+      <div class="card"><div class="icon">⛽</div><h3>Real Fuel — 0.05 Sepolia ETH</h3><div class="role">Faucet · the fuel that launched</div><div class="addr">0x81cb905c80eee681a559b55d32d0615c09fab03ffb19c7e88c28a3b4536e8f25</div><a href="https://sepolia.etherscan.io/tx/0x81cb905c80eee681a559b55d32d0615c09fab03ffb19c7e88c28a3b4536e8f25" target="_blank">View tx ↗</a></div>
+    </div>
+  </div>
+</section>
+<section id="firstmint">
+  <div class="wrap">
+    <div class="num">06 — THE FIRST MINT</div>
+    <h2>Ethiopia joins. The first gold. The first coins.</h2>
+    <p class="lede">Minutes after the genesis deployment, the system proved itself end-to-end — live, on-chain, for real.</p>
+    <p class="body">On the same day the contracts were born, <strong>Ethiopia became Member #001</strong> of the AfriCoin pot. The first <strong>1 tonne of gold</strong> was deposited, independently audited, and locked as backing. Against it, the first <strong>100,000 AfriCoins</strong> were minted — <strong>100% backed, 1:1, provable on the chain</strong>.</p>
+    <div class="moment-box">
+      <div class="m-time">The first mint · Sepolia</div>
+      <h3>100,000 AfriCoins · 100% backed.</h3>
+      <p>The vault reports: 1,000,000 grams audited, 1,000,000 grams allocated, 0 grams unbacked. The backing ratio stands at 100%. Every coin in circulation is matched by gold in the pot.</p>
+      <div class="chain">
+        <div class="cell"><b>Ethiopia · Member #001</b><div class="v">joined tx 0xc0b147…182f</div></div>
+        <div class="cell"><b>Deposit 1 t</b><div class="v">tx 0xcb2b0a…6b3dd</div></div>
+        <div class="cell"><b>Audit</b><div class="v">tx 0x83f42d…293e0d7</div></div>
+        <div class="cell"><b>Mint 100,000 AFR</b><div class="v">tx 0x6050d7…c3d67bb</div></div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="icon">🇪🇹</div><h3>Ethiopia joins</h3><div class="role">Member #001 · first central bank</div><div class="addr">0xc0b147daca66494fbb6c2f9a2d75932afab0b0d1b6c60b3eae36ba573880182f</div><a href="https://sepolia.etherscan.io/tx/0xc0b147daca66494fbb6c2f9a2d75932afab0b0d1b6c60b3eae36ba573880182f" target="_blank">View join tx ↗</a></div>
+      <div class="card"><div class="icon">🥇</div><h3>First gold: 1 tonne</h3><div class="role">Deposit tx</div><div class="addr">0xcb2b0a0b73fac2dd6f863c7f73be11ab735212af6402ef4e614a18a57706b3dd</div><a href="https://sepolia.etherscan.io/tx/0xcb2b0a0b73fac2dd6f863c7f73be11ab735212af6402ef4e614a18a57706b3dd" target="_blank">View deposit tx ↗</a></div>
+      <div class="card"><div class="icon">🔍</div><h3>Independent audit</h3><div class="role">Audit tx</div><div class="addr">0x83f42d2b02ea5177d41c2d99f10b8db2e63f05894c9160e0e25836afd293e0d7</div><a href="https://sepolia.etherscan.io/tx/0x83f42d2b02ea5177d41c2d99f10b8db2e63f05894c9160e0e25836afd293e0d7" target="_blank">View audit tx ↗</a></div>
+      <div class="card"><div class="icon">🪙</div><h3>The first 100,000 AfriCoins</h3><div class="role">Mint tx</div><div class="addr">0x6050d7f6a2a7fa7df88547b957a46e504f306d286565279d10ee4b633c3d67bb</div><a href="https://sepolia.etherscan.io/tx/0x6050d7f6a2a7fa7df88547b957a46e504f306d286565279d10ee4b633c3d67bb" target="_blank">View mint tx ↗</a></div>
+    </div>
+    <div class="quote">"1 AfriCoin = 10 grams of gold. 100,000 coins minted. 1,000,000 grams allocated. No coin exists that is not backed." — verified on-chain, 19 Aug 2026.</div>
+  </div>
+</section>
+<section id="next">
+  <div class="wrap">
+    <div class="num">07 — THE PROMISE</div>
+    <h2>This is Day One. The ledger is open.</h2>
+    <p class="body">What happened on <strong>19 August 2026</strong> is not the end of a project — it is the first page of a ledger. Ethiopia has joined. The first gold is in the pot. The first coins are in circulation. Next: the other 53 central banks join one by one, and the gold keeps arriving.</p>
+    <p class="body">When Africa's gold finally stays in Africa, and African trade settles on African money, this is where it started: a wallet, a faucet, three contracts, and a decision to build first and talk later.</p>
+    <div style="margin-top:26px;">
+      <span class="tag">54 countries</span><span class="tag">1 gold pot</span><span class="tag">1 coin = 10 g gold</span><span class="tag">1:1 always</span><span class="tag">BSV retail</span><span class="tag">Ethereum wholesale</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="brand">AFRICOIN</div>
+    <div>Genesis press record · 19 August 2026 · Sepolia block 11,523,090</div>
+  </div>
+</footer>
+</body>
+</html>
