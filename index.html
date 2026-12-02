@@ -3,35 +3,374 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="refresh" content="0; url=press/">
-<title>AfriCoin — Africa's Gold Money</title>
+<title>AFRICOIN — Africa's gold. Africa's money.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600;800;900&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; font-family: 'Outfit', sans-serif; background: #0a0a0a; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; }
-  .inner { max-width: 560px; padding: 32px; }
-  .k { font-family: 'Russo One', sans-serif; letter-spacing: .35em; font-size: 12px; color: #d9b95c; text-transform: uppercase; margin-bottom: 18px; }
-  h1 { font-family: 'Russo One', sans-serif; font-size: 44px; margin: 0 0 12px; }
-  h1 span { color: #b8942e; }
-  p { color: #cfc8b8; font-size: 16px; margin: 0 0 26px; }
-  a.btn { display: inline-block; border: 1px solid #b8942e; color: #d9b95c; text-decoration: none; padding: 12px 26px; border-radius: 999px; font-weight: 600; letter-spacing: .08em; font-size: 14px; text-transform: uppercase; }
-  a.btn:hover { background: #b8942e; color: #0a0a0a; }
-  .links { margin-top: 22px; font-size: 13px; }
-  .links a { color: #8a8578; text-decoration: none; margin: 0 10px; }
-  .links a:hover { color: #d9b95c; }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#08080a;
+  --black-2:#0e0e11;
+  --gold:#d8b25a;
+  --gold-deep:#b8942e;
+  --ink:#f6f1e6;
+  --muted:rgba(246,241,230,.56);
+  --line:rgba(216,178,90,.18);
+  --f:'Outfit',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--ink);font-family:var(--f);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#0a0a0a}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+    padding:26px clamp(20px,5vw,64px);background:rgba(8,8,10,.72);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--line)}
+.logo{font-weight:800;letter-spacing:.34em;font-size:15px;display:inline-flex;align-items:center;gap:12px}
+.logo .mark{height:32px;width:auto;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 14px rgba(216,178,90,.35))}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{border:1px solid var(--gold);color:var(--gold)!important;padding:11px 22px;border-radius:999px;font-weight:600}
+.nav-cta:hover{background:var(--gold);color:#0a0a0a!important}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;
+      padding:clamp(116px,12vh,140px) clamp(20px,5vw,64px) clamp(24px,4vw,48px);overflow:hidden}
+.hero-glow{position:absolute;inset:-20% -10% auto -10%;height:120%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(46% 40% at 74% 18%, rgba(216,178,90,.30), transparent 70%),
+    radial-gradient(40% 34% at 18% 34%, rgba(184,148,46,.16), transparent 72%),
+    radial-gradient(60% 50% at 50% 120%, rgba(216,178,90,.08), transparent 70%);
+  filter:blur(8px)}
+.hero-lines{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(216,178,90,.06) 1px,transparent 1px);background-size:100% 96px}
+.hero-inner{position:relative;z-index:2;max-width:1500px;width:100%;margin:auto}
+.overline{display:flex;align-items:center;gap:14px;font-size:clamp(12px,1vw,15px);letter-spacing:.42em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:clamp(24px,4vh,44px)}
+.overline::before{content:'';width:56px;height:1px;background:var(--gold);opacity:.7}
+h1{font-size:clamp(42px,min(8.4vw,10.6vh),138px);line-height:.86;font-weight:800;letter-spacing:-.04em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{margin-top:clamp(26px,3.6vh,44px);max-width:820px;font-size:clamp(20px,1.75vw,27px);line-height:1.55;color:var(--muted)}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:clamp(28px,4vh,44px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 34px;border-radius:999px;font-size:14px;
+  letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:all .25s;border:1px solid transparent}
+.btn-gold{background:var(--gold);color:#0a0a0a}
+.btn-gold:hover{background:var(--ink)}
+.btn-line{border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.hero-facts{display:flex;gap:clamp(28px,5vw,72px);flex-wrap:wrap;margin-top:clamp(26px,4vh,52px);
+  padding-top:26px;border-top:1px solid var(--line)}
+.fact b{display:block;font-size:clamp(20px,2vw,26px);font-weight:800;color:var(--gold);letter-spacing:-.01em}
+.fact span{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+
+/* hero two-column + coin */
+.hero-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:clamp(28px,4vw,72px);align-items:center}
+.hero-copy{min-width:0}
+.hero-coin{position:relative;justify-self:end;width:min(100%,430px,max(300px,42vh))}
+.hero-coin video{width:100%;height:auto;display:block;border-radius:20px;
+  box-shadow:0 50px 140px rgba(216,178,90,.22),0 0 0 1px rgba(216,178,90,.16) inset}
+.coin-glow{position:absolute;inset:-18% -14% -10% -14%;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 52%,rgba(216,178,90,.30),transparent 70%);filter:blur(26px)}
+.coin-btn{position:absolute;right:14px;bottom:64px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(216,178,90,.5);background:rgba(8,8,10,.55);
+  backdrop-filter:blur(10px);cursor:pointer;transition:all .25s}
+.coin-btn:hover{background:var(--gold);border-color:var(--gold)}
+.coin-btn svg{width:16px;height:16px;fill:var(--gold);transition:fill .25s}
+.coin-btn:hover svg{fill:#0a0a0a}
+.coin-btn .i-play{display:none}
+.coin-btn.paused .i-play{display:block}
+.coin-btn.paused .i-pause{display:none}
+.coin-cap{margin-top:10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,241,230,.42);text-align:right}
+
+/* ---------- section shell ---------- */
+section{padding:clamp(72px,12vh,150px) clamp(20px,5vw,64px);scroll-margin-top:96px}
+header.hero{scroll-margin-top:0}
+.wrap{max-width:1500px;margin:0 auto}
+.s-label{font-size:clamp(12px,1vw,15px);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:24px}
+h2{font-size:clamp(42px,7.6vw,124px);line-height:.9;font-weight:800;letter-spacing:-.035em;text-transform:uppercase;max-width:16ch}
+h2 em{font-style:normal;color:var(--gold)}
+.s-sub{margin-top:30px;max-width:760px;font-size:clamp(19px,1.6vw,25px);line-height:1.6;color:var(--muted)}
+
+/* ---------- six cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(48px,7vh,84px);
+  border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{position:relative;padding:clamp(30px,3.4vw,54px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  transition:background .3s;min-height:340px;display:flex;flex-direction:column}
+.card:hover{background:linear-gradient(180deg,rgba(216,178,90,.07),transparent)}
+.card .num{font-size:14px;font-weight:600;color:var(--gold);letter-spacing:.2em;margin-bottom:auto}
+.card h3{font-size:clamp(26px,2.35vw,40px);line-height:1.04;font-weight:800;letter-spacing:-.025em;margin:44px 0 16px;text-transform:uppercase}
+.card p{font-size:clamp(17px,1.35vw,22px);line-height:1.6;color:var(--muted)}
+.card .go{display:inline-flex;gap:8px;align-items:center;margin-top:20px;font-size:13px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);font-weight:600}
+
+
+/* the account */
+.acct{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);align-items:center}
+.acct-fig{justify-self:end;width:min(100%,420px)}
+.acct-fig img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(216,178,90,.14)}
+.acct-fig figcaption{margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,230,.38);text-align:right}
+.acct-facts{display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;margin-top:clamp(30px,4vh,48px);padding-top:24px;border-top:1px solid var(--line)}
+.acct-facts .fact b{display:block;font-size:clamp(17px,1.5vw,21px);font-weight:800;color:var(--gold);letter-spacing:-.01em}
+.acct-facts .fact span{font-size:clamp(12px,1vw,14px);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.5;display:block;margin-top:6px}
+
+/* ---------- numbers band ---------- */
+.band{background:var(--black-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band-top{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(28px,4vw,64px);align-items:end}
+.band-fig{justify-self:end;width:min(100%,400px)}
+.band-fig img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(216,178,90,.14)}
+.band-fig figcaption{margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,230,.38);text-align:right}
+.band .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:clamp(40px,6vh,64px)}
+.band .cell{background:var(--black-2);padding:clamp(26px,3vw,40px)}
+.band .n{font-size:clamp(46px,6.6vw,116px);font-weight:800;line-height:.88;letter-spacing:-.045em;color:var(--gold)}
+.band .n small{font-size:.34em;letter-spacing:.06em;color:var(--muted);font-weight:400;display:block;margin-top:10px}
+.band .l{margin-top:20px;font-size:clamp(16px,1.15vw,19px);line-height:1.55;color:var(--muted)}
+.band .note{margin-top:26px;font-size:14px;color:rgba(246,241,230,.4)}
+
+/* ---------- problem teaser ---------- */
+.teaser{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:end;
+  border-top:1px solid var(--line);padding-top:clamp(40px,6vh,64px);margin-top:clamp(40px,6vh,64px)}
+.teaser h2{max-width:none}
+.teaser .side p{font-size:clamp(19px,1.6vw,25px);line-height:1.6;color:var(--muted);margin-bottom:28px}
+.teaser .side a{color:var(--gold);font-weight:600;border-bottom:1px solid rgba(216,178,90,.4);padding-bottom:3px}
+
+.close-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,80px);align-items:center;
+  border-top:1px solid var(--line);padding-top:clamp(40px,6vh,64px);margin-top:clamp(40px,6vh,64px)}
+.close-fig{position:relative;justify-self:end;width:min(100%,420px)}
+.close-fig img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 40px 120px rgba(216,178,90,.16)}
+.close-fig figcaption{margin-top:16px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,241,230,.4);text-align:right}
+
+
+/* ---------- close ---------- */
+.close{text-align:left;border-top:1px solid var(--line)}
+.close h2{max-width:22ch}
+.close .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:clamp(32px,5vh,48px)}
+
+/* ---------- footer ---------- */
+footer{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;
+  padding:36px clamp(20px,5vw,64px);border-top:1px solid var(--line);font-size:13px;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(246,241,230,.4)}
+footer .logo{font-size:14px}
+
+@media(max-width:1024px){
+  .acct{grid-template-columns:1fr}
+  .acct-fig{justify-self:start;width:min(100%,360px)}
+  .band-top{grid-template-columns:1fr}
+  .band-fig{justify-self:start;width:min(100%,340px)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-coin{justify-self:start;width:min(100%,360px)}
+  .close-grid{grid-template-columns:1fr}
+  .close-fig{justify-self:start}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .band .grid{grid-template-columns:repeat(2,1fr)}
+  .teaser{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .nav-links a:not(.nav-cta){display:none}
+  .cards{grid-template-columns:1fr}
+  .card{min-height:auto}
+  .band .grid{grid-template-columns:1fr}
+  h1{font-size:clamp(46px,13.5vw,80px)}
+}
 </style>
 </head>
 <body>
-  <div class="inner">
-    <div class="k">Gold-backed money for Africa</div>
-    <h1>AFRICOIN <span>IS ALIVE.</span></h1>
-    <p>Redirecting to the genesis press record — the day AfriCoin first went on-chain…</p>
-    <a class="btn" href="press/">Open the Genesis Record</a>
-    <div class="links">
-      <a href="dashboard.html">Dashboard</a>
-      <a href="one-pager.html">One-Pager</a>
-      <a href="whitepaper.html">Whitepaper</a>
+
+<nav id="nav">
+  <a href="#" class="logo"><img class="mark" src="img/africa-gold-mark.jpg" alt="">AFRICOIN<span>.</span></a>
+  <div class="nav-links">
+    <a href="#why">Why</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#problem">The problem</a>
+    <a href="#close" class="nav-cta">The whitepaper</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+   <div class="hero-grid">
+    <div class="hero-copy">
+    <div class="overline">Gold-backed money for Africa</div>
+    <h1>Africa's gold.<br><em>Africa's money.</em></h1>
+    <p class="hero-sub">One AfriCoin is <strong>one fine troy ounce of gold</strong> sitting in a shared vault, owned by the central bank that put it there. Trade across the continent settles in minutes, and <strong>no country gives up its own currency</strong>.</p>
+    <div class="hero-actions">
+      <a href="#numbers" class="btn btn-gold">See the coin →</a>
+      <a href="#why" class="btn btn-line">Why gold</a>
+    </div>
+    <div class="hero-facts">
+      <div class="fact"><b>1 oz</b><span>per coin</span></div>
+      <div class="fact"><b>3 of 5</b><span>signatures to mint</span></div>
+      <div class="fact"><b>&lt; 1 min</b><span>to settle a trade</span></div>
+    </div>
+    </div>
+    <div class="hero-coin">
+      <div class="coin-glow"></div>
+      <video id="coinVideo" src="video/coin-spin.mp4" poster="img/coin-spin-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <button class="coin-btn" id="coinToggle" aria-label="Pause the coin">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+      <div class="coin-cap">1 oz · 999.9 fine gold · one coin</div>
+    </div>
+   </div>
+  </div>
+</header>
+
+<!-- SIX REASONS -->
+<section id="why">
+  <div class="wrap">
+    <div class="s-label">Why it holds</div>
+    <h2>Six reasons the pot <em>cannot drift</em>.</h2>
+    <p class="s-sub">A receipt is only worth the metal behind it. These six rules are what keep the coin and the vault the same number.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>One ounce, one coin</h3>
+        <p>One AfriCoin is one fine troy ounce of allocated gold. No gram variant, no second peg, no quiet redefinition.</p>
+        <a href="#numbers" class="go">The numbers ›</a>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Your currency stays home</h3>
+        <p>The cedi, the naira, the birr never leave. AfriCoin is the only thing that crosses the border.</p>
+        <a href="#problem" class="go">How settlement works ›</a>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Audited where it sits</h3>
+        <p>Every member bank may inspect the vault whenever it wants, not once a year on someone else's schedule.</p>
+        <a href="#numbers" class="go">The vault ›</a>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Three signatures to mint</h3>
+        <p>Five keys exist and three must sign. No founder, no minister, no single person can create a coin.</p>
+        <a href="#why" class="go">The 3-of-5 rule ›</a>
+      </div>
+      <div class="card">
+        <div class="num">05</div>
+        <h3>Settles in under a minute</h3>
+        <p>The gold never moves. Only the claim does, at near-zero cost, while the bars stay in the vault as collateral.</p>
+        <a href="#problem" class="go">Cross-border ›</a>
+      </div>
+      <div class="card">
+        <div class="num">06</div>
+        <h3>Central banks govern</h3>
+        <p>One country, one vote, whatever the size of the deposit. Large members cannot outvote small ones.</p>
+        <a href="#close" class="go">Governance ›</a>
+      </div>
     </div>
   </div>
+</section>
+
+
+<!-- THE ACCOUNT -->
+<section id="account">
+  <div class="wrap">
+    <div class="acct">
+      <div>
+        <div class="s-label">The account</div>
+        <h2>One balance. <em>No bank in the middle</em>.</h2>
+        <p class="s-sub">The mint credits the coins to the member's own wallet the moment the audit lands. No correspondent bank sits in the path, no cut-off time, no three-day wait — and the balance is the gold, not a promise about it.</p>
+        <div class="acct-facts">
+          <div class="fact"><b>Own wallet</b><span>coins land in the member's account</span></div>
+          <div class="fact"><b>No middleman</b><span>no correspondent bank, no SWIFT</span></div>
+          <div class="fact"><b>Redeem</b><span>whole bars out, at any time</span></div>
+        </div>
+      </div>
+      <figure class="acct-fig">
+        <img src="img/africoin-account.jpg" alt="A stack of gold coins beside a phone showing an account balance">
+        <figcaption>The coin lives where the account lives.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="band" id="numbers">
+  <div class="wrap">
+    <div class="band-top">
+      <div>
+        <div class="s-label">The numbers, today</div>
+        <h2>What the pot <em>actually holds</em>.</h2>
+      </div>
+      <figure class="band-fig">
+        <img src="img/vault-bars.jpg" alt="Gold bars stacked on steel shelving beside an open vault door">
+        <figcaption>The bars stay in the vault. The coin is the claim on them.</figcaption>
+      </figure>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="n">1<small>TROY OUNCE</small></div><div class="l">One coin. 31.1035 grams of fine gold, allocated in the vault.</div></div>
+      <div class="cell"><div class="n">32,151<small>PER TONNE</small></div><div class="l">Every tonne of gold becomes 32,151 AfriCoin.</div></div>
+      <div class="cell"><div class="n">643,015<small>20 TONNES</small></div><div class="l">Ghana and Nigeria each commit ten tonnes: 321,507 coins each.</div></div>
+      <div class="cell"><div class="n">5,543<small>A $20M CARGO</small></div><div class="l">At $3,608 an ounce, a twenty-million-dollar cargo settles in 5,543 coins.</div></div>
+    </div>
+    <div class="note">Gold price used: $3,608.24 an ounce, 1 December 2026. The coin count moves with the gold price, never the other way round.</div>
+  </div>
+</section>
+
+<!-- PROBLEM TEASER -->
+<section id="problem">
+  <div class="wrap">
+    <div class="teaser">
+      <div>
+        <div class="s-label">Before the coin</div>
+        <h2>Africa trades in <em>money it does not issue</em>.</h2>
+      </div>
+      <div class="side">
+        <p>Priced in dollars. Gold leaves raw. The cedi moves while you sleep. No shared rail, and a payment that takes three days through a bank you never meet.</p>
+        <a href="problems.html">The six things that go wrong ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close" id="close">
+  <div class="wrap">
+    <div class="s-label">The paper</div>
+    <h2>Read how the gold pot <em>holds together</em>.</h2>
+    <div class="close-grid">
+      <div>
+        <p class="s-sub">The whitepaper sets the unit, the vault, the 3-of-5 mint control, the two ledgers, and the one risk in the model — with the fix beside it.</p>
+        <div class="row">
+          <a class="btn btn-gold" href="whitepaper.html">Open the whitepaper →</a>
+          <a class="btn btn-line" href="AfriCoin-Whitepaper.pdf">Download the PDF</a>
+        </div>
+      </div>
+      <figure class="close-fig">
+        <img src="img/coin-africa.jpg" alt="AfriCoin gold coin with the African continent embossed on its face">
+        <figcaption>One ounce. One coin. The continent on its face.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">AFRICOIN<span style="color:var(--gold)">.</span></div>
+  <div>Gold-backed money for Africa — BSV + Ethereum</div>
+  <div><a href="press/" style="color:inherit;opacity:.8">Genesis record</a> &nbsp;·&nbsp; © 2026</div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+const cv=document.getElementById('coinVideo'), cb=document.getElementById('coinToggle');
+if(cv&&cb){
+  const label=()=>{const paused=cv.paused;cb.classList.toggle('paused',paused);
+    cb.setAttribute('aria-label',paused?'Play the coin':'Pause the coin');};
+  cb.addEventListener('click',()=>{cv.paused?cv.play():cv.pause();label();});
+  cv.addEventListener('play',label); cv.addEventListener('pause',label);
+  cv.play().catch(()=>cb.classList.add('paused'));
+}
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+</script>
 </body>
 </html>

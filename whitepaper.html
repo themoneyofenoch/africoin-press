@@ -1,0 +1,178 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{font-family:Helvetica,Arial,sans-serif;color:#1a1a1a;line-height:1.55;margin:48px 56px;font-size:12.5px}
+h1{font-size:34px;letter-spacing:6px;margin-bottom:2px;color:#0f1b12}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:2px;color:#b8860b;border-bottom:2px solid #b8860b;padding-bottom:4px;margin-top:34px}
+h3{font-size:13.5px;color:#0f3d2e;margin-top:22px}
+p{margin:8px 0}ul{margin:8px 0 8px 20px;padding:0}li{margin:4px 0}
+blockquote{border-left:4px solid #b8860b;margin:12px 0;padding:6px 16px;background:#faf6ec;color:#333}
+code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:11.5px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:11.5px}
+th{background:#0f3d2e;color:#fff;text-align:left;padding:7px 10px}
+td{border:1px solid #ddd;padding:7px 10px}
+tr:nth-child(even) td{background:#f7f7f7}
+hr{border:none;border-top:1px solid #ccc;margin:26px 0}
+@page{size:A4;margin:0}
+</style></head><body><h1>AFRICOIN</h1>
+<h2>Gold-Backed Digital Money for Africa</h2>
+<h3>Whitepaper v1.1 — 1 December 2026</h3>
+<hr/>
+<h2>0. Abstract</h2>
+<p>AfriCoin is a digital <strong>receipt for physical gold</strong>, held in a shared vault on behalf of African central banks, and carried on two of the world's most capable ledgers — <strong>BSV</strong> and <strong>Ethereum</strong>. <strong>One AfriCoin is one fine troy ounce of gold.</strong> It is jointly owned by its member central banks and governed on an <strong>equal, one-country-one-vote</strong> basis. AfriCoin gives Africa a hard asset it controls to settle trade, store value, and reduce dependence on currencies it does not issue.</p>
+<p>Every coin in circulation is matched by an ounce of allocated gold in the vault. This is not a promise; it is the mint's only rule.</p>
+<hr/>
+<h2>1. The Problem</h2>
+<p>Africa holds vast wealth — gold, oil, copper, coffee — yet trades in currencies it does not control.</p>
+<ol>
+<li><strong>Trade settles in foreign money.</strong> Intra-African and global trade is priced in the US dollar, the euro, and increasingly the Chinese yuan. Africa carries the currency risk and the correspondent-banking delay.</li>
+<li><strong>Gold leaves Africa.</strong> Much African-mined gold is exported raw or smuggled out at a discount. The store of value Africans produce does not stay in the African economy.</li>
+<li><strong>Volatile local currencies.</strong> The naira, the birr, the cedi and others are unstable, forcing savers and importers into foreign hard currency.</li>
+</ol>
+<p><strong>Result:</strong> a continent rich in hard assets that must borrow and trade in money it does not issue.</p>
+<hr/>
+<h2>2. The Solution</h2>
+<p><strong>AfriCoin</strong> — a receipt for gold, minted against gold that central banks deposit, carried on:</p>
+<ul>
+<li><strong>BSV</strong> — the canonical ledger: near-zero fees and high throughput for settlement and high-volume payments.</li>
+<li><strong>Ethereum</strong> — the institutional face: deep liquidity, exchanges, and DeFi composability.</li>
+</ul>
+<p><strong>AfriBridge</strong> stitches the two chains to each other and AfriCoin to national currencies, so a country settles across a border without ever giving up the money it uses at home.</p>
+<hr/>
+<h2>3. The Unit: One Troy Ounce of Gold</h2>
+<blockquote>
+<p><strong>1 AfriCoin = 1 fine troy ounce of gold (31.1035 g), 999.9 fineness, allocated.</strong></p>
+</blockquote>
+<p>The coin is <strong>divisible</strong>. A payment smaller than an ounce is a fraction of a coin, not a different coin; a display unit of 0.001 oz is about $3.61 at today's gold price.</p>
+<p>Why the ounce:</p>
+<ul>
+<li><strong>It is the market's unit.</strong> PAXG and XAUT, the two largest gold tokens, both define one coin as one fine troy ounce.</li>
+<li><strong>It is the reserve unit.</strong> Central banks already hold and report gold in ounces and tonnes.</li>
+<li><strong>It divides a bar cleanly.</strong> A London Good Delivery bar is about 400 oz, so an ounce basis gives whole-bar delivery without rounding rules.</li>
+</ul>
+<blockquote>
+<p><strong>Clarification on "stable":</strong> AfriCoin is stable <em>in gold</em>, not in dollars. Its dollar value moves daily with the gold price. This is by design — it is commodity money, not a fiat peg like USDT.</p>
+</blockquote>
+<h3>3.1 The supply invariant</h3>
+<blockquote>
+<p><strong>Coins in circulation × 1 oz = ounces of allocated gold in the vault.</strong></p>
+</blockquote>
+<p>The multi-signature controller refuses any mint that would break this rule. There is no partial backing, no algorithmic balancing, and no fractional reserve.</p>
+<hr/>
+<h2>3.5 Why Gold: AfriCoin vs USDT</h2>
+<p>USDT is the world's most-used stablecoin, but its story shows why gold is the stronger anchor for Africa:</p>
+<ul>
+<li><strong>USDT is backed by the US dollar. The dollar is backed by nothing.</strong> The dollar is fiat — sustained by trust and decree, subject to inflation and money-printing.</li>
+<li><strong>AfriCoin is backed directly by physical gold.</strong> Gold is real, scarce, and universally valued. No government can print it.</li>
+</ul>
+<table><thead><tr><th></th><th>USDT</th><th>AfriCoin</th></tr></thead><tbody><tr><td>Backed by</td><td>US dollars</td><td>Physical gold</td></tr><tr><td>The backer itself</td><td>The dollar — backed by nothing</td><td>Gold — real, scarce, universal</td></tr><tr><td>Inflation risk</td><td>Subject to money-printing</td><td>Immune — no printing possible</td></tr><tr><td>Control</td><td>Rests outside Africa</td><td>Owned by Africa's central banks</td></tr><tr><td>Verification</td><td>Audits disputed historically</td><td>1:1, allocated, verifiable on-chain</td></tr></tbody></table>
+<blockquote>
+<p><strong>"USDT is backed by a dollar. The dollar is backed by nothing. AfriCoin is backed by gold."</strong></p>
+</blockquote>
+<hr/>
+<h2>4. The Pot: Shared Ownership</h2>
+<p>AfriCoin is <strong>not owned by any one company or person.</strong> It is owned by the <strong>pot</strong> — the pooled gold committed by member central banks.</p>
+<ul>
+<li>To join, a country's central bank commits a <strong>minimum gold reserve</strong> into the pot. <em>(Minimum threshold: open.)</em></li>
+<li>Every member holds a <strong>proportional claim</strong> on the pot, weighted by the gold it contributed.</li>
+<li>Governance is <strong>equal — one country, one vote</strong>, regardless of gold contributed, so a large member cannot outvote a small one.</li>
+</ul>
+<p>The model builds on <strong>mBridge</strong>'s central-bank corridor and adapts the idea of a synthetic currency unit, in African hands and backed by metal rather than a basket.</p>
+<hr/>
+<h2>5. Membership</h2>
+<ul>
+<li><strong>Members:</strong> the central banks of African nations, ideally coordinated through <strong>AfCFTA</strong>.</li>
+<li><strong>Minimum commitment:</strong> a minimum gold reserve in tonnes, so the pot is credible and every member has skin in the game.</li>
+<li><strong>Pilot first:</strong> two to four central banks prove the mint → trade → redeem loop, then the pot widens.</li>
+</ul>
+<hr/>
+<h2>6. Custody, Segregation, and Audit</h2>
+<ul>
+<li><strong>Vault:</strong> the Shanghai gold market, chosen for custody maturity and for neutrality. <em>(Term: open — five or ten years.)</em></li>
+<li><strong>Segregated custody:</strong> each country's gold sits in its own account inside the vault. Members share security infrastructure but never inventory. Ghana's tonnes belong only to Ghana.</li>
+<li><strong>Audit rights:</strong> every member bank may audit the reserve whenever it wants, on top of the published independent audits.</li>
+<li><strong>Second vault (planned):</strong> a neutral location such as Dubai, so no single jurisdiction holds all of the collateral.</li>
+</ul>
+<blockquote>
+<p>Every coin in circulation is always matched by physical gold in the pot. No partial backing.</p>
+</blockquote>
+<p><strong>The known objection, stated plainly:</strong> African governments may prefer their reserves closer to home. That is a trust question, answered by segregation, audit rights, and a credible exit — not by argument.</p>
+<hr/>
+<h2>7. Minting and Redemption</h2>
+<p><strong>Mint.</strong> A member central bank delivers gold to the vault. An independent assay establishes weight and purity; a licensed auditor records bar serials, weight, purity and vault location on-chain as a public attestation. The controller mints exactly the attested ounces to that bank's wallet.</p>
+<p><strong>Redeem.</strong> The member returns AfriCoin, the coins burn, and the vault releases the same bars. Physical delivery is in whole bars. Smaller amounts are settled in cash at the day's gold price through a member bank, subject to the redemption window.</p>
+<p><strong>Nothing else moves.</strong> The creator's role is governance and protocol maintenance — never custody. The foundation holds no gold and no key that can move member funds on its own.</p>
+<h3>7.1 Mint control: 3-of-5 multi-signature</h3>
+<ul>
+<li>Minting is disabled by default and only executable through the multi-signature controller.</li>
+<li><strong>Five keys:</strong> an independent auditor, the custodian bank, two member central banks, and the protocol foundation as an institution. <em>(Open: whether the founder holds any seat.)</em></li>
+<li><strong>Three signatures execute.</strong> One signature does nothing; even the founder cannot mint alone.</li>
+<li>Signers rotate by governance vote.</li>
+<li>Every request, approval and execution is a public on-chain event, permanently.</li>
+<li>A pause function callable only by the multi-signature exists for emergencies.</li>
+</ul>
+<h3>7.2 Signature rules</h3>
+<ul>
+<li><strong>Multi-signature:</strong> minting new coins from a deposit, and redeeming coins back to gold.</li>
+<li><strong>Single signature:</strong> transfers between holders, so a payment is as fast as any ordinary crypto transaction.</li>
+</ul>
+<hr/>
+<h2>8. Two Rails, One Claim</h2>
+<p><strong>One gold pot. One supply. Two ledgers.</strong></p>
+<ul>
+<li><strong>BSV is canonical</strong> — minting and redemption happen there, against the vault.</li>
+<li><strong>Ethereum holds a wrapper</strong> — the same claim, locked on BSV and mirrored, so institutions, exchanges and DeFi can hold it.</li>
+<li><strong>A bridge keeps them in step</strong>, so the total claim never exceeds the gold.</li>
+<li><strong>Supply is counted once:</strong> BSV supply plus ETH locked in the bridge, never the two added separately.</li>
+</ul>
+<table><thead><tr><th>Layer</th><th>Chain</th><th>Role</th></tr></thead><tbody><tr><td>Settlement</td><td>BSV</td><td>Near-zero-fee, high-volume payments and trade settlement</td></tr><tr><td>Institutional</td><td>Ethereum</td><td>Liquidity, listing, DeFi, institutional custody</td></tr></tbody></table>
+<p><strong>Regulatory posture:</strong> lead with Ethereum in institutional conversations; keep BSV as the settlement engine. If a regulator objects to BSV, the architecture still functions on Ethereum alone.</p>
+<h3>8.1 Revenue model</h3>
+<table><thead><tr><th>#</th><th>Stream</th><th>How it works</th><th>Phase</th></tr></thead><tbody><tr><td>1</td><td>Issuance fee</td><td>A small cut when gold is minted into coins</td><td>1</td></tr><tr><td>2</td><td>Transaction fee</td><td>A small fee on transfer — volume is the engine</td><td>1</td></tr><tr><td>3</td><td>Redemption fee</td><td>A fee when coins redeem to physical gold</td><td>1</td></tr><tr><td>4</td><td>Exchange spread</td><td>Operate the trading venue</td><td>2</td></tr><tr><td>5</td><td>Custody and audit fees</td><td>Members pay for vaulting and audit</td><td>2</td></tr></tbody></table>
+<hr/>
+<h2>8.5 Cross-Border Africa</h2>
+<p>AfriBridge settles value between African nations <strong>without either side losing its own currency</strong>:</p>
+<ul>
+<li>Every country keeps its national money at home. When two nations trade, AfriCoin settles the gap instantly and at near-zero cost.</li>
+<li>Ghana's cedi and Nigeria's naira never leave their countries. <strong>AfriCoin is the only asset that crosses the border.</strong></li>
+<li>The guarantee both sides rely on is not the cedi or the naira — it is that every AfriCoin is backed one-to-one by allocated gold, under multi-signature control, with audit rights for every member.</li>
+</ul>
+<p><strong>Worked example.</strong> Ghana buys $20 M of crude from Nigeria. At $3,608 an ounce that is <strong>5,543 AfriCoin</strong>. Ghana converts cedi value through AfriBridge, the coin settles on BSV in under a minute, Nigeria converts to naira for the refinery. No dollar, no SWIFT, no three-day wait. The gold never moves; only the claim does.</p>
+<p><strong>The longer vision:</strong> as Africa deepens its union, the same gold-backed unit can become one currency for the continent.</p>
+<blockquote>
+<p><strong>"Today, every African country keeps its own currency and trades freely. In the future, when Africa is fully united, one currency — gold-backed."</strong></p>
+</blockquote>
+<hr/>
+<h2>8.6 The Structural Risk: One-Way Trade</h2>
+<p>This belongs in the paper, not under the rug.</p>
+<p>Two members each deposit 10 tonnes and <strong>643,015 AfriCoin</strong> exist, 321,507 for each. If Ghana only ever buys from Nigeria, Ghana's coins flow out and never return. Ghana's balance drains toward zero; Nigeria ends up holding the whole supply and can redeem all of it. The vault empties, and a mechanism designed for both members ends up serving one.</p>
+<p><strong>Mitigations:</strong></p>
+<ol>
+<li><strong>Balanced-trade requirement</strong> — a member's outflow is capped against its inflow over a period.</li>
+<li><strong>Recycling rule</strong> — a share of every settlement returns to the payer's balance.</li>
+<li><strong>More members</strong> — coins flow in several directions, so no single route can drain a member.</li>
+<li><strong>Redemption pacing</strong> — notice periods and windows, so the vault cannot be emptied in one move.</li>
+</ol>
+<hr/>
+<h2>9. Roadmap</h2>
+<ul>
+<li><strong>Phase 1 — Foundation:</strong> whitepaper; legal structure; custodian and vault agreement; governance charter; pilot members.</li>
+<li><strong>Phase 2 — Pilot:</strong> two to four central banks commit gold; the pot exists; BSV and Ethereum rails live; mint → trade → redeem proven end to end.</li>
+<li><strong>Phase 3 — Expansion:</strong> wider AfCFTA adoption and liquidity.</li>
+<li><strong>Phase 4 — Commodities:</strong> extend the model beyond gold.</li>
+<li><strong>Phase 5 — Interoperability:</strong> connect to mBridge and other corridors on African terms.</li>
+</ul>
+<p><strong>Where we are today:</strong> the concept is complete and the technical core is built and tested in public — contracts deployed on the Sepolia test network, first coins minted, the site live. No central bank has signed. No mainnet deployment. No audit.</p>
+<hr/>
+<h2>10. Open Questions</h2>
+<ol>
+<li><strong>Unit</strong> — settled: one troy ounce per coin.</li>
+<li><strong>Vault term in Shanghai</strong> — five or ten years.</li>
+<li><strong>Founder's seat</strong> on the 3-of-5 controller — yes or no.</li>
+<li><strong>Minimum gold to join</strong> — how many tonnes.</li>
+<li><strong>HQ location</strong> — Addis Ababa, Nairobi, Kigali, or Mauritius.</li>
+<li><strong>Legal owner of the pooled gold.</strong></li>
+<li><strong>Redemption window length.</strong></li>
+<li><strong>Regulatory classification</strong> in each member country.</li>
+</ol>
+<hr/>
+<p><em>Whitepaper v1.1. The model — one AfriCoin per troy ounce of allocated gold — is settled. Items marked open are decisions for the founder and the founding members.</em></p>
+</body></html>

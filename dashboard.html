@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRICOIN — Central Bank Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff;--fg:#0a0a0a;--accent:#b8942e;--muted:#888;--card:#f5f5f5;--font-d:'Russo One',sans-serif;--font-b:'Outfit',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-b);font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,.92);backdrop-filter:blur(24px)}
+.logo{font-family:var(--font-d);font-size:1.4rem;letter-spacing:6px;color:#fff}
+.logo span{color:var(--accent)}
+.nav-r{display:flex;align-items:center;gap:28px}
+.nav-r a{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.8);transition:color .3s}
+.nav-r a:hover{color:var(--accent)}
+.nav-btn{padding:12px 24px;background:var(--accent);color:#fff;font-family:var(--font-d);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;transition:all .3s;border:none}
+.nav-btn:hover{background:#fff;color:var(--fg)}
+
+/* HERO (dark) */
+.hero{background:#0a0a0a;color:#fff;padding:140px 48px 90px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(184,148,46,.06) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.hero-overline{font-size:.7rem;letter-spacing:8px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;font-weight:600;position:relative;z-index:2}
+.hero h1{font-family:var(--font-d);font-size:clamp(2rem,6vw,4.6rem);line-height:.95;letter-spacing:-2px;margin-bottom:24px;position:relative;z-index:2}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{max-width:520px;font-size:1.05rem;line-height:1.7;color:rgba(255,255,255,.6);font-weight:300;margin-bottom:40px;position:relative;z-index:2}
+.hero-metrics{display:flex;gap:48px;flex-wrap:wrap;position:relative;z-index:2}
+.hm-n{font-family:var(--font-d);font-size:2rem;color:var(--accent)}
+.hm-l{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+
+/* SECTION */
+section{padding:90px 48px}
+.s-label{font-size:.7rem;letter-spacing:6px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.s-title{font-family:var(--font-d);font-size:clamp(1.8rem,4vw,3rem);line-height:1;letter-spacing:-1px;margin-bottom:48px}
+.s-title span{color:var(--muted);font-family:var(--font-b);font-weight:300}
+
+/* FORM PANEL */
+.panel{background:var(--card);padding:48px;max-width:680px}
+.panel h3{font-family:var(--font-d);font-size:1.2rem;letter-spacing:2px;margin-bottom:24px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500}
+.field input,.field select{width:100%;padding:14px 16px;border:1px solid #ddd;background:#fff;font-size:1rem;color:var(--fg);transition:border .3s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.btn-p{padding:16px 32px;background:var(--accent);color:#fff;font-family:var(--font-d);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;border:none;transition:all .3s}
+.btn-p:hover{background:var(--fg);color:#fff;transform:translateY(-1px)}
+.btn-g{padding:16px 32px;background:#fff;color:var(--fg);font-family:var(--font-d);font-size:.75rem;letter-spacing:3px;text-transform:uppercase;border:1px solid #ddd;transition:all .3s}
+.btn-g:hover{border-color:var(--accent);color:var(--accent)}
+.hint{font-size:.85rem;color:var(--muted);line-height:1.6;margin-top:16px;font-weight:300}
+
+/* LIVE LEDGER */
+.ledger{background:#0a0a0a;color:#fff}
+.ledger .s-label{color:var(--accent)}
+.ledger .s-title{color:#fff}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px}
+.stat{background:rgba(255,255,255,.03);padding:32px}
+.stat-n{font-family:var(--font-d);font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--accent);margin-bottom:8px}
+.stat-l{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.bar-wrap{background:rgba(255,255,255,.08);height:10px;width:100%;margin-top:12px;overflow:hidden}
+.bar{height:100%;background:var(--accent);transition:width .6s}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;padding:14px 12px;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.12)}
+td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.06);font-weight:300}
+td .tag{display:inline-block;padding:4px 10px;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.tag-dep{background:rgba(184,148,46,.15);color:var(--accent)}
+.tag-aud{background:rgba(74,180,120,.15);color:#4ab478}
+.tag-all{background:rgba(100,140,220,.15);color:#648cdc}
+.empty{color:rgba(255,255,255,.35);text-align:center;padding:40px}
+
+footer{background:#0a0a0a;color:rgba(255,255,255,.5);padding:40px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.08)}
+footer .logo{font-size:1.1rem}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--fg);color:#fff;padding:16px 28px;font-family:var(--font-d);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;z-index:200;opacity:0;transition:all .4s;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:800px){.stat-grid{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}nav{padding:16px 20px}.nav-r a{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">AFRICOIN<span>.</span></a>
+  <div class="nav-r">
+    <a href="#onboard">Onboard</a>
+    <a href="#ledger">Ledger</a>
+    <a href="#audit">Audit</a>
+    <a href="#onboard" class="nav-btn">Join the Pot</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overline">AFRICAN GOLD-BACKED MONEY</div>
+  <h1>ONBOARD YOUR<br><em>CENTRAL BANK</em></h1>
+  <p class="hero-sub">Deposit physical gold into the AfriCoin pot. Get audited. Receive <strong>1&nbsp;AfriCoin per troy ounce</strong> of audited gold — a receipt for metal, verifiable on-chain.</p>
+  <div class="hero-metrics">
+    <div class="hm"><div class="hm-n" id="mMembers">0</div><div class="hm-l">Member Banks</div></div>
+    <div class="hm"><div class="hm-n" id="mAudited">0 t</div><div class="hm-l">Gold Audited</div></div>
+    <div class="hm"><div class="hm-n" id="mSupply">0</div><div class="hm-l">AfriCoin Minted</div></div>
+    <div class="hm"><div class="hm-n" id="mRatio">—</div><div class="hm-l">Backing Ratio</div></div>
+  </div>
+</section>
+
+<!-- ONBOARD FORM -->
+<section id="onboard">
+  <div class="s-label">01 — JOIN THE POT</div>
+  <h2 class="s-title">DEPOSIT GOLD<br><span>MINT AFRICOIN</span></h2>
+
+  <div class="panel">
+    <h3>Central Bank Onboarding</h3>
+    <div class="row2">
+      <div class="field">
+        <label>Country</label>
+        <select id="country">
+          <option>Ethiopia</option><option>Nigeria</option><option>Ghana</option>
+          <option>Kenya</option><option>Rwanda</option><option>Tanzania</option>
+          <option>South Africa</option><option>Mali</option><option>Burkina Faso</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Wallet Address</label>
+        <input id="wallet" placeholder="0x..." value="0x1CB" />
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label>Gold Deposit (tonnes)</label>
+        <input id="tonnes" type="number" min="0.1" step="0.1" value="1" />
+      </div>
+      <div class="field">
+        <label>Peg (fixed)</label>
+        <input id="peg" value="1 AfriCoin = 1 troy ounce (31.1035 g)" readonly />
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn-p" onclick="depositGold()">Deposit Gold →</button>
+      <button class="btn-g" onclick="auditGold()">Run Audit</button>
+      <button class="btn-g" onclick="mintCoins()">Mint AfriCoin</button>
+    </div>
+    <p class="hint">Workflow: <b>Deposit</b> records the gold as committed → <b>Run Audit</b> marks it independently verified → <b>Mint</b> locks that audited gold and issues AfriCoin at the peg. Every step updates the live ledger below.</p>
+  </div>
+</section>
+
+<!-- LIVE LEDGER -->
+<section class="ledger" id="ledger">
+  <div class="s-label">02 — LIVE LEDGER</div>
+  <h2 class="s-title">THE GOLD POT</h2>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-n" id="sDeposited">0 t</div><div class="stat-l">Gold Deposited</div></div>
+    <div class="stat"><div class="stat-n" id="sAudited">0 t</div><div class="stat-l">Gold Audited</div></div>
+    <div class="stat"><div class="stat-n" id="sAllocated">0 t</div><div class="stat-l">Gold Allocated</div></div>
+    <div class="stat">
+      <div class="stat-n" id="sRatio">0%</div><div class="stat-l">Backing Ratio</div>
+      <div class="bar-wrap"><div class="bar" id="ratioBar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>Bank / Country</th><th>Deposited</th><th>Audited</th><th>Minted</th><th>Status</th></tr></thead>
+    <tbody id="ledgerBody"><tr><td colspan="5" class="empty">No members yet — onboard your first central bank above.</td></tr></tbody>
+  </table>
+</section>
+
+<!-- AUDIT / TRUST -->
+<section id="audit">
+  <div class="s-label">03 — THE TRUST ENGINE</div>
+  <h2 class="s-title">WHY IT'S SAFE</h2>
+  <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);color:#0a0a0a">
+    <div class="stat" style="background:#f5f5f5"><div class="stat-n" style="color:#0a0a0a">1 oz</div><div class="stat-l" style="color:#888">One AfriCoin = one troy ounce of allocated gold</div></div>
+    <div class="stat" style="background:#f5f5f5"><div class="stat-n" style="color:#0a0a0a">1:1</div><div class="stat-l" style="color:#888">Coins in circulation = ounces in the vault. No exceptions</div></div>
+    <div class="stat" style="background:#f5f5f5"><div class="stat-n" style="color:#0a0a0a">3-of-5</div><div class="stat-l" style="color:#888">Every mint needs three signatures, never one</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">AFRICOIN<span>.</span></div>
+  <div>Gold-backed digital money for Africa — BSV + Ethereum.</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── State (mirrors GoldVault on-chain logic) ──
+// PEG IS FIXED: 1 AfriCoin = 1 fine troy ounce of allocated gold. See AFRICOIN-MASTER.md
+const GRAMS_PER_TROY_OUNCE = 31.1034768;
+let members = [];
+
+function tonnesToUnits(t){ return Math.round(t * 1000000 * 100); } // tonnes->grams->centigrams
+function unitsToTonnes(u){ return u / 100 / 1000000; }
+function unitsToOunces(u){ return u / 100 / GRAMS_PER_TROY_OUNCE; }
+function coinsFor(units){ return Math.floor(unitsToOunces(units)); }
+
+function totals(){
+  let dep=0, aud=0, all=0, minted=0;
+  members.forEach(m=>{ dep+=m.deposited; aud+=m.audited; all+=m.allocated; minted+=coinsFor(m.allocated); });
+  return {dep,aud,all,minted};
+}
+
+function fmtTonnes(u){ return (unitsToTonnes(u)).toFixed(u>=10000000?0:2) + ' t'; }
+
+function render(){
+  const t = totals();
+  document.getElementById('sDeposited').textContent = fmtTonnes(t.dep);
+  document.getElementById('sAudited').textContent = fmtTonnes(t.aud);
+  document.getElementById('sAllocated').textContent = fmtTonnes(t.all);
+  const backing = t.all>0 ? 100 : 0;
+  document.getElementById('sRatio').textContent = backing + '%';
+  document.getElementById('ratioBar').style.width = backing + '%';
+  document.getElementById('mMembers').textContent = members.length;
+  document.getElementById('mAudited').textContent = fmtTonnes(t.aud);
+  document.getElementById('mSupply').textContent = t.minted.toLocaleString();
+  document.getElementById('mRatio').textContent = backing + '%';
+
+  const body = document.getElementById('ledgerBody');
+  if(!members.length){ body.innerHTML = '<tr><td colspan="5" class="empty">No members yet — onboard your first central bank above.</td></tr>'; return; }
+  body.innerHTML = members.map(m=>{
+    const minted = coinsFor(m.allocated);
+    let tag = '<span class="tag tag-dep">Deposited</span>';
+    if(m.audited>0) tag = '<span class="tag tag-aud">Audited</span>';
+    if(m.allocated>0) tag = '<span class="tag tag-all">Backed</span>';
+    return '<tr><td>'+m.country+'</td><td>'+fmtTonnes(m.deposited)+'</td><td>'+fmtTonnes(m.audited)+'</td><td>'+minted.toLocaleString()+'</td><td>'+tag+'</td></tr>';
+  }).join('');
+}
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+function current(){
+  const country = document.getElementById('country').value;
+  const wallet = document.getElementById('wallet').value.trim();
+  let m = members.find(x=>x.country===country);
+  if(!m){ m={country, wallet, deposited:0, audited:0, allocated:0}; members.push(m); }
+  return m;
+}
+
+function depositGold(){
+  const t = parseFloat(document.getElementById('tonnes').value);
+  if(!t || t<=0){ toast('Enter a valid gold amount'); return; }
+  const m = current();
+  m.deposited += tonnesToUnits(t);
+  render();
+  toast(m.country + ' — ' + t + 't gold deposited');
+}
+
+function auditGold(){
+  const m = current();
+  if(m.deposited<=m.audited){ toast('Nothing new to audit for ' + m.country); return; }
+  m.audited = m.deposited;
+  render();
+  toast('Independent audit passed for ' + m.country);
+}
+
+function mintCoins(){
+  const m = current();
+  const free = m.audited - m.allocated;
+  if(free<=0){ toast('No free audited gold — run audit first'); return; }
+  m.allocated = m.audited; // lock all audited gold as backing
+  render();
+  const n = coinsFor(m.allocated);
+  toast('Minted ' + n.toLocaleString() + ' AfriCoin for ' + m.country);
+}
+
+// seed with a demo so the dashboard looks alive
+window.addEventListener('DOMContentLoaded', ()=>{
+  const demo = {country:'Ethiopia', wallet:'0x1CB', deposited:tonnesToUnits(1), audited:tonnesToUnits(1), allocated:tonnesToUnits(1)};
+  members.push(demo);
+  render();
+});
+</script>
+</body>
+</html>
