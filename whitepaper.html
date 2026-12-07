@@ -127,6 +127,14 @@ figure.fig figcaption{margin-top:7px;font-size:10.5px;color:#777;letter-spacing:
 <blockquote>
 <p>The custody Safe and the mint controller are two different key sets doing two different jobs. Compromising one does not hand over the other.</p>
 </blockquote>
+<h3>7.4 How it is secured, in four rules</h3>
+<ol>
+<li><strong>A coin needs an attestation.</strong> The auditor signs a hash covering bar serials, weight, purity and vault. The token refuses any mint that does not match it, and only up to audited gold.</li>
+<li><strong>No key decides.</strong> There is no owner path to minting. A valid claim can be pushed through by anyone, because the gold is either attested or it is not.</li>
+<li><strong>Custody and audit are separate.</strong> Only the custodian confirms gold arrived; only the auditor attests it is present. Neither can do the other's job, and the owner can do neither.</li>
+<li><strong>The owner is three signatures.</strong> AfriCoin and GoldVault are owned by a 3-of-5 guard: five keys, three signatures to pause redemption or move ownership.</li>
+</ol>
+<p>Each rule is a test in the suite. On the live test deployment the wrong moves were tried and refused: the old owner key could not mint, two signatures could not act, and the bridge relayer could not send coins to anyone but the address that locked them.</p>
 <p><strong>Two choices remain open, and the paper states them rather than hiding them:</strong></p>
 <ol>
 <li><strong>The BSV token standard</strong> that carries the retail coin — STAS or 1Sat.</li>
