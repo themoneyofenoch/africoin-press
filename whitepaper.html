@@ -111,6 +111,8 @@ figure.fig figcaption{margin-top:7px;font-size:10.5px;color:#777;letter-spacing:
 <li>Signers rotate by governance vote.</li>
 <li>Every request, approval and execution is a public on-chain event, permanently.</li>
 <li>A pause function callable only by the multi-signature exists for emergencies.</li>
+<li><strong>The owner of the contracts is itself a 3-of-5 guard</strong>, so pausing redemption or moving ownership needs three signatures too — no single key administers the system.</li>
+<li><strong>Nothing can be minted without an attestation.</strong> The auditor signs a hash covering the bar serials, weight, purity and vault; the token refuses any mint that does not match it, and only up to audited gold. Anyone may push a valid claim through — no key is needed, because there is nothing left to decide.</li>
 </ul>
 <figure class="fig"><img src="img/wallet-3-of-5.png" alt="The 3-of-5 rule: five owners hold a key each, three signatures move a coin"><figcaption>The 3-of-5 rule: five owners hold a key each, three signatures move a coin</figcaption></figure>
 <h3>7.2 Signature rules</h3>
