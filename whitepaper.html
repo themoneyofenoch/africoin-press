@@ -12,22 +12,7 @@ td{border:1px solid #ddd;padding:7px 10px}
 tr:nth-child(even) td{background:#f7f7f7}
 hr{border:none;border-top:1px solid #ccc;margin:26px 0}
 @page{size:A4;margin:0}
-</style><link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
-<link rel="apple-touch-icon" href="img/icon-180.png">
-<meta name="description" content="The AfriCoin whitepaper: one coin per troy ounce of allocated gold, 3-of-5 mint control, two rails one claim, and the one-way trade risk with its fixes.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="AFRICOIN Whitepaper v1.1">
-<meta property="og:description" content="The AfriCoin whitepaper: one coin per troy ounce of allocated gold, 3-of-5 mint control, two rails one claim, and the one-way trade risk with its fixes.">
-<meta property="og:image" content="https://themoneyofenoch.github.io/africoin-press/img/og-share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AFRICOIN Whitepaper v1.1">
-<meta name="twitter:description" content="The AfriCoin whitepaper: one coin per troy ounce of allocated gold, 3-of-5 mint control, two rails one claim, and the one-way trade risk with its fixes.">
-<meta name="twitter:image" content="https://themoneyofenoch.github.io/africoin-press/img/og-share.jpg">
-<meta name="theme-color" content="#08080a">
-</head><body><h1>AFRICOIN</h1>
+</style></head><body><h1>AFRICOIN</h1>
 <h2>Gold-Backed Digital Money for Africa</h2>
 <h3>Whitepaper v1.1 — 1 December 2026</h3>
 <hr/>
@@ -129,6 +114,18 @@ hr{border:none;border-top:1px solid #ccc;margin:26px 0}
 <li><strong>Multi-signature:</strong> minting new coins from a deposit, and redeeming coins back to gold.</li>
 <li><strong>Single signature:</strong> transfers between holders, so a payment is as fast as any ordinary crypto transaction.</li>
 </ul>
+<h3>7.3 Wallets and keys</h3>
+<p>Two kinds of holder, two kinds of wallet. Neither one is a single key.</p>
+<p><strong>A member bank</strong> receives its coins at one Ethereum address held in a <strong>3-of-5 Safe</strong> — five named signers (the bank's own officers, the auditor, the custodian, the foundation), three of them needed to move a single coin. That address is the member's AfriCoin address; the mint credits it and nothing else. Changing the signers is itself a Safe transaction, so no one can add a key alone.</p>
+<p><strong>A person</strong> holds AfriCoin on <strong>BSV</strong>, where the coin is native and a payment costs a fraction of a cent, so it lives in an existing BSV wallet rather than a new app.</p>
+<blockquote>
+<p>The custody Safe and the mint controller are two different key sets doing two different jobs. Compromising one does not hand over the other.</p>
+</blockquote>
+<p><strong>Two choices remain open, and the paper states them rather than hiding them:</strong></p>
+<ol>
+<li><strong>The BSV token standard</strong> that carries the retail coin — STAS or 1Sat.</li>
+<li><strong>Custody for individuals</strong> — whether AfriCoin holds a person's keys for them, or the person holds their own.</li>
+</ol>
 <hr/>
 <h2>8. Two Rails, One Claim</h2>
 <p><strong>One gold pot. One supply. Two ledgers.</strong></p>
