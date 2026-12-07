@@ -303,7 +303,13 @@ footer .logo{font-size:14px}
     <p class="lede">A record should say what happened, and then say what changed. Both are true here.</p>
     <p class="body">On <strong>1 December 2026</strong> the unit was settled: <strong>one AfriCoin is one fine troy ounce of allocated gold</strong>, divisible, with whole bars for delivery. At that peg, one tonne of gold is <strong>32,151 coins</strong>, not the 100,000 minted in the August test — so the figures above are history, not today's numbers.</p>
     <p class="body">The whitepaper was rewritten to v1.1 around that peg, the 3-of-5 mint control was written into the paper, and the calculation of a cross-border trade was redone at the gold price of the day. The contracts on Sepolia were never redeployed: they are the same addresses, and the test ledger is what it is.</p>
-    <div class="note"><b>State today.</b> Everything on this page is a test deployment on Sepolia, a public test network. No gold is in any vault. No central bank has signed. Nothing is on Ethereum mainnet and nothing has been audited.</div>
+    <p class="body">On <strong>6 December 2026</strong> the contracts were deployed again, this time at the ounce: one tonne of audited gold now mints <strong>32,150 whole AfriCoin</strong>. That redeploy also fixed a real bug the first ledger carried — the token counted base units as whole coins, so every August "coin" was a fraction of a coin.</p>
+    <div class="chain">
+      <div class="cell"><b>GoldVault · the gold pot</b><div class="v">0x54B5D08Fe60c02CB77555e0Fde567CD2c29999D6</div></div>
+      <div class="cell"><b>AfriCoin · the money</b><div class="v">0xcA7f9157bCdf22e1d0d6743fB169Db975889DcE2</div></div>
+      <div class="cell"><b>Bridge · the BSV link</b><div class="v">0x14e67A4dcFCbC6a6C6c0cBD8ED7A4F306745c1E2</div></div>
+    </div>
+    <div class="note"><b>State today.</b> Everything on this page is a test deployment on Sepolia, a public test network: the August record above, and the December contracts now running at the ounce. No gold is in any vault. No central bank has signed. Nothing is on Ethereum mainnet and nothing has been audited.</div>
     <a class="btn" href="../index.html">See the money as it stands now →</a>
   </div>
 </section>
