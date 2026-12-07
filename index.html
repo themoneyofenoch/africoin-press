@@ -116,6 +116,8 @@ h2 em{font-style:normal;color:var(--gold)}
 .acct-fig figcaption{margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,230,.38);text-align:right}
 .acct-facts{display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;margin-top:clamp(30px,4vh,48px);padding-top:24px;border-top:1px solid var(--line)}
 .acct-facts .fact b{display:block;font-size:clamp(17px,1.5vw,21px);font-weight:800;color:var(--gold);letter-spacing:-.01em}
+.acct-link{display:inline-block;margin-top:26px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;border-bottom:1px solid rgba(216,178,90,.45);padding-bottom:4px}
+.acct-link:hover{color:var(--ink)}
 .acct-facts .fact span{font-size:clamp(12px,1vw,14px);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.5;display:block;margin-top:6px}
 
 /* ---------- numbers band ---------- */
@@ -300,6 +302,7 @@ footer .logo{font-size:14px}
           <div class="fact"><b>No middleman</b><span>no correspondent bank, no SWIFT</span></div>
           <div class="fact"><b>Redeem</b><span>whole bars out, at any time</span></div>
         </div>
+        <a class="acct-link" href="banks.html">For the member bank — the 3-of-5 Safe ›</a>
       </div>
       <figure class="acct-fig">
         <img src="img/africoin-account.jpg" alt="A stack of gold coins beside a phone showing an account balance">
@@ -372,7 +375,7 @@ footer .logo{font-size:14px}
 <footer>
   <div class="logo">AFRICOIN<span style="color:var(--gold)">.</span></div>
   <div>Gold-backed money for Africa — BSV + Ethereum</div>
-  <div>© 2026</div>
+  <div><a href="banks.html" style="color:inherit;opacity:.85">For banks</a> · <a href="problems.html" style="color:inherit;opacity:.85">The problem</a> · © 2026</div>
 </footer>
 
 <script>
