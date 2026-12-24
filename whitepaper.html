@@ -140,6 +140,15 @@ figure.fig figcaption{margin-top:7px;font-size:10.5px;color:#777;letter-spacing:
 <li><strong>The BSV token standard</strong> that carries the retail coin — STAS or 1Sat.</li>
 <li><strong>Custody for individuals</strong> — whether AfriCoin holds a person's keys for them, or the person holds their own.</li>
 </ol>
+<h3>7.5 The shared trust layer: private records, public fingerprints</h3>
+<p>The chain is not a database. It is a shared place to put a fingerprint of a record so that anyone can later prove the record existed and has not changed — while the record itself stays private with its owner.</p>
+<p>What goes on the BSV chain, in an <code>OP_RETURN</code> output, is only:</p>
+<ul>
+<li>the tag <code>AFRICOIN-STAMP-v1</code>, a 32-byte salted attestation commitment and the Sepolia audit transaction hash. A first stamp on BSV Teratestnet (a test network) is in block 46924.</li>
+<li>a Merkle root over 1,024 commitments (<code>AFRICOIN-BATCH-v1</code>, root, count), in block 46926. One record's proof is then ten sibling hashes (320 bytes). The manifest — commitments only — is kept off-chain and reveals no record and no nonce.</li>
+</ul>
+<p>A verifier takes a record and its secret nonce, rebuilds the salted commitment, walks the Merkle proof to the root, finds that root in the BSV transaction, and checks the transaction is mined. A tampered record fails. What a stamp proves is existence and integrity by a time; it does not prove the gold is in the vault, that the auditor was honest, or that a payment settled. Those remain with the auditor, the vault and the contracts.</p>
+<p>The stamps so far are on BSV's test network (Teratestnet). The retail coin on BSV is still a demo; this layer is built around the same salted commitments the vault already uses.</p>
 <hr/>
 <h2>8. Two Rails, One Claim</h2>
 <p><strong>One gold pot. One supply. Two ledgers.</strong></p>
