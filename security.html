@@ -157,13 +157,13 @@ footer .logo{font-size:14px}
     <div class="stats">
       <div class="stat"><div class="n">32,150.0</div><div class="l">AfriCoin in supply</div></div>
       <div class="stat"><div class="n">100%</div><div class="l">Backing ratio</div></div>
-      <div class="stat"><div class="n">22</div><div class="l">Tests passing</div></div>
-      <div class="stat"><div class="n">1 tonne</div><div class="l">Gold attested</div></div>
+      <div class="stat"><div class="n">28</div><div class="l">Tests passing</div></div>
+      <div class="stat"><div class="n">999,977.52 g</div><div class="l">Gold attested</div></div>
     </div>
     <div class="chain">
-      <div class="cell"><b>GoldVault · the gold pot</b><div class="v"><a href="https://sepolia.etherscan.io/address/0xEB6618a068726b69E6DfF6aAac0DDA68bC71B682" target="_blank" rel="noopener">0xEB6618a068726b69E6DfF6aAac0DDA68bC71B682</a></div></div>
-      <div class="cell"><b>AfriCoin · the money</b><div class="v"><a href="https://sepolia.etherscan.io/address/0x3c2756A01E420e9E3477eB9219318b02EE0476d5" target="_blank" rel="noopener">0x3c2756A01E420e9E3477eB9219318b02EE0476d5</a></div></div>
-      <div class="cell"><b>Bridge · the BSV link</b><div class="v"><a href="https://sepolia.etherscan.io/address/0x8d24B2eec0269D989EC4147d5f924faAF14a0C3f" target="_blank" rel="noopener">0x8d24B2eec0269D989EC4147d5f924faAF14a0C3f</a></div></div>
+      <div class="cell"><b>GoldVault · the gold pot</b><div class="v"><a href="https://sepolia.etherscan.io/address/0x03EEd24eEd816C950293C7a278CF6Ee0790fD8d9" target="_blank" rel="noopener">0x03EEd24eEd816C950293C7a278CF6Ee0790fD8d9</a></div></div>
+      <div class="cell"><b>AfriCoin · the money</b><div class="v"><a href="https://sepolia.etherscan.io/address/0x01AFac30cFF29529261F8a78445bA1DE3BCF4C9e" target="_blank" rel="noopener">0x01AFac30cFF29529261F8a78445bA1DE3BCF4C9e</a></div></div>
+      <div class="cell"><b>Bridge · the BSV link</b><div class="v"><a href="https://sepolia.etherscan.io/address/0xc6caDBc8cD1717ECfDf5172286B3f24DCcC98012" target="_blank" rel="noopener">0xc6caDBc8cD1717ECfDf5172286B3f24DCcC98012</a></div></div>
       <div class="cell"><b>MultisigGuard · the owner</b><div class="v"><a href="https://sepolia.etherscan.io/address/0x61dfaA167057052e88E6185bE908F6Cc1B4D1Fd1" target="_blank" rel="noopener">0x61dfaA167057052e88E6185bE908F6Cc1B4D1Fd1</a></div></div>
     </div>
     <p class="fine" style="margin-top:28px;max-width:820px">Sepolia is a public <b>test</b> network. These numbers are real on that chain and worth nothing. No gold sits in any vault, and no central bank has signed.</p>
@@ -175,9 +175,10 @@ footer .logo{font-size:14px}
     <div class="s-label">03 — What was refused, live</div>
     <h2>We tried the wrong moves <em>on the real deployment</em>.</h2>
     <div class="rules">
-      <div class="rule"><div class="n">TRIED</div><h3>The old owner key minting</h3><p>Its call came back: <em>"AfriCoin: no attestation for this member"</em>. The key that could create coins in August cannot create one now.</p><div class="no">Result: refused</div></div>
-      <div class="rule"><div class="n">TRIED</div><h3>Two signatures pausing redemption</h3><p>The guard refused to execute with two. With the third signature it went through, and three more signatures switched it back on.</p><div class="no">Result: refused at two</div></div>
-      <div class="rule"><div class="n">TRIED</div><h3>The relayer sending coins elsewhere</h3><p>The bridge answered: <em>"not that member's coins"</em>. It can only return coins to the address that locked them.</p><div class="no">Result: refused</div></div>
+      <div class="rule"><div class="n">TRIED</div><h3>Minting the same attestation twice</h3><p>It answered: <em>"GoldVault: attestation already used"</em>. One attestation is good for one mint only.</p><div class="no">Result: refused</div></div>
+      <div class="rule"><div class="n">TRIED</div><h3>Minting for an address with no attestation</h3><p>It answered: <em>"GoldVault: no attestation"</em> — for the owner key and for the guard alike.</p><div class="no">Result: refused</div></div>
+      <div class="rule"><div class="n">TRIED</div><h3>Minting a different amount</h3><p>It answered: <em>"AfriCoin: amount does not match attestation"</em>. The coin count must be the attested weight exactly.</p><div class="no">Result: refused</div></div>
+      <div class="rule"><div class="n">TRIED</div><h3>Two signatures at the guard</h3><p>On 7 December the guard refused to execute with two; the third paused redemption and three more restored it. This deployment's ownership is that same guard address.</p><div class="no">Result: refused at two</div></div>
     </div>
   </div>
 </section>
