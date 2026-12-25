@@ -5,80 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AFRICOIN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600;800;900&display=swap" rel="stylesheet">
 <style>
 @page{size:A4;margin:0}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{--fg:#0a0a0a;--accent:#b8942e;--muted:#888;--font-d:'Russo One',sans-serif;--font-b:'Outfit',sans-serif}
-body{font-family:var(--font-b);color:var(--fg);background:#fff;font-weight:400;-webkit-font-smoothing:antialiased}
-.page{width:210mm;height:297mm;page-break-after:always;position:relative;overflow:hidden}
+:root{--black:#08080a;--black2:#0e0e11;--gold:#d8b25a;--ink:#f6f1e6;--muted:rgba(246,241,230,.56);--line:rgba(216,178,90,.18);--f:'Outfit',sans-serif}
+body{font-family:var(--f);color:var(--ink);background:var(--black);font-weight:300;-webkit-font-smoothing:antialiased}
+.page{width:210mm;height:297mm;page-break-after:always;position:relative;overflow:hidden;background:var(--black);
+  padding:16mm 18mm;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
 
-/* PAGE 1 — COVER (dark) */
-.cover{background:#0a0a0a;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22mm 18mm}
-.cover::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(184,148,46,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.s-label{font-size:7pt;letter-spacing:6px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:5mm}
+h2{font-size:26pt;line-height:.95;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:8mm;color:var(--ink)}
+h2 em{font-style:normal;color:var(--gold)}
+p{font-size:9.5pt;line-height:1.75;color:var(--muted);font-weight:300;margin-bottom:5mm}
+p strong{color:var(--ink);font-weight:600}
+.footer{margin-top:auto;border-top:1px solid var(--line);padding-top:4mm;display:flex;justify-content:space-between;
+  font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;color:rgba(246,241,230,.4)}
+
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:space-between;padding:22mm 18mm;position:relative}
+.cover::after{content:'';position:absolute;inset:-10% -10% auto -10%;height:90%;pointer-events:none;
+  background:radial-gradient(50% 50% at 70% 30%,rgba(216,178,90,.22),transparent 70%)}
 .cover-top{position:relative;z-index:2}
-.logo{font-family:var(--font-d);font-size:13pt;letter-spacing:8px}
-.logo span{color:var(--accent)}
-.overline{font-size:7pt;letter-spacing:6px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-top:26mm}
-.cover h1{font-family:var(--font-d);font-size:52pt;line-height:.9;letter-spacing:-2px;margin-top:8mm;position:relative;z-index:2}
-.cover h1 em{font-style:normal;color:var(--accent)}
-.cover-sub{max-width:120mm;font-size:10.5pt;line-height:1.7;color:rgba(255,255,255,.6);font-weight:300;margin-top:10mm;position:relative;z-index:2}
-.cover-bottom{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.12);padding-top:8mm}
-.metric .n{font-family:var(--font-d);font-size:18pt;color:var(--accent)}
-.metric .l{font-size:6.5pt;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.logo{font-weight:800;font-size:13pt;letter-spacing:8px}
+.logo span{color:var(--gold)}
+.overline{font-size:7pt;letter-spacing:6px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:24mm}
+.cover h1{font-size:50pt;line-height:.88;letter-spacing:-.04em;font-weight:900;text-transform:uppercase;margin-top:8mm;position:relative;z-index:2}
+.cover h1 em{font-style:normal;color:var(--gold)}
+.cover-sub{max-width:120mm;font-size:10pt;line-height:1.7;color:var(--muted);font-weight:300;margin-top:10mm;position:relative;z-index:2}
+.cover-bottom{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2;border-top:1px solid var(--line);padding-top:8mm}
+.metric .n{font-size:18pt;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+.metric .l{font-size:6.5pt;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:2mm}
 
-/* CONTENT PAGES */
-.page2,.page3{padding:16mm 18mm}
-.s-label{font-size:7pt;letter-spacing:6px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5mm}
-h2{font-family:var(--font-d);font-size:26pt;letter-spacing:-1px;line-height:1;margin-bottom:8mm}
-h2 span{color:var(--muted);font-family:var(--font-b);font-weight:300}
-p{font-size:9.5pt;line-height:1.75;color:#333;font-weight:300;margin-bottom:5mm}
-p strong{color:var(--fg);font-weight:600}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:6mm}
-.card{background:#f5f5f5;padding:7mm}
-.card .num{font-family:var(--font-d);font-size:16pt;color:rgba(0,0,0,.08);display:block}
-.card h3{font-family:var(--font-d);font-size:11pt;letter-spacing:1px;margin:3mm 0 2mm}
-.card p{font-size:8.5pt;color:var(--muted);margin:0;line-height:1.6}
-.pill{display:inline-block;padding:2.5mm 5mm;font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-right:3mm;margin-bottom:3mm}
-.pill-gold{background:var(--accent);color:#fff}
-.pill-dark{background:var(--fg);color:#fff}
-.pill-line{background:#fff;border:1px solid #ddd;color:var(--fg)}
-.quote{border-left:3px solid var(--accent);padding-left:6mm;margin-top:6mm}
-.quote p{font-size:10.5pt;color:var(--fg);font-weight:400;font-style:italic}
-.quote .who{font-size:7pt;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-style:normal}
-.flow{display:flex;align-items:center;gap:4mm;margin-top:8mm}
-.step{flex:1;background:var(--fg);color:#fff;padding:6mm 4mm;text-align:center}
-.step .sn{font-family:var(--font-d);color:var(--accent);font-size:12pt}
-.step .st{font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;margin-top:2mm}
-.arrow{font-family:var(--font-d);color:var(--accent);font-size:14pt}
-.table{width:100%;border-collapse:collapse;margin-top:6mm;font-size:8.5pt}
-.table th{background:var(--fg);color:#fff;text-align:left;padding:4mm;font-size:6.5pt;letter-spacing:2px;text-transform:uppercase}
-.table td{padding:4mm;border-bottom:1px solid #eee;font-weight:300}
-.table tr:nth-child(even) td{background:#fafafa}
-.footer{position:absolute;bottom:10mm;left:18mm;right:18mm;border-top:1px solid #eee;padding-top:4mm;display:flex;justify-content:space-between;font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-/* PAGE 4 — USDT comparison */
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:6mm}
-.vs-col{background:#f5f5f5;padding:8mm;position:relative;min-height:60mm}
-.vs-col.usdt{background:#0a0a0a;color:#fff}
-.vs-col.afr{background:var(--accent);color:#fff}
-.vs-col .vs-tag{font-family:var(--font-d);font-size:12pt;letter-spacing:2px;margin-bottom:6mm}
-.vs-col.usdt .vs-tag{color:#fff}
-.vs-col ul{list-style:none;font-size:8.5pt;line-height:1.8;font-weight:300}
-.vs-col li{padding-left:5mm;position:relative;margin-bottom:3mm}
-.vs-col li::before{content:'▸';position:absolute;left:0;color:rgba(255,255,255,.5)}
-.vs-col.afr li::before{color:rgba(255,255,255,.6)}
-.badge-better{position:absolute;top:8mm;right:8mm;font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;background:#fff;color:var(--fg);padding:2mm 3mm;font-weight:600}
-.chain{display:flex;align-items:center;gap:4mm;margin-top:5mm;background:#fafafa;padding:5mm}
-.chain .lbl{font-size:6.5pt;letter-spacing:3px;text-transform:uppercase;color:var(--muted);flex-shrink:0}
-.chain .val{font-family:var(--font-d);font-size:9pt}
-.quote2{border-left:3px solid var(--accent);padding-left:6mm;margin-top:7mm}
-.quote2 p{font-size:11pt;color:var(--fg);font-weight:400;font-style:italic}
-.quote2 .who{font-size:7pt;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-style:normal}
+/* cards / grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:5mm}
+.card{background:var(--black2);border:1px solid var(--line);padding:6mm;border-radius:2mm}
+.card .num{display:block;font-size:15pt;font-weight:800;color:var(--gold);opacity:.75;line-height:1;margin-bottom:3mm}
+.card h3{font-size:10.5pt;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:2mm}
+.card p{font-size:8.3pt;color:var(--muted);margin:0;line-height:1.55}
+
+/* flow */
+.flow{display:flex;align-items:center;gap:3mm;margin-top:4mm}
+.step{flex:1;background:var(--black2);border:1px solid var(--line);padding:5mm 3mm;text-align:center;border-radius:2mm}
+.step .sn{font-size:12pt;font-weight:800;color:var(--gold)}
+.step .st{font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;margin-top:2mm;color:var(--muted)}
+.arrow{color:var(--gold);font-size:13pt}
+
+/* table */
+.table{width:100%;border-collapse:collapse;margin-top:5mm;font-size:8.5pt}
+.table th{background:rgba(216,178,90,.10);color:var(--gold);text-align:left;padding:3.5mm;font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--line)}
+.table td{padding:3.2mm 3.5mm;border-bottom:1px solid rgba(255,255,255,.06);color:var(--muted)}
+.table td strong{color:var(--ink);font-weight:600}
+
+/* quote */
+.quote{border-left:3px solid var(--gold);padding-left:5mm;margin-top:5mm}
+.quote p{font-size:10pt;color:var(--ink);font-weight:400;font-style:italic;margin:0}
+.quote .who{font-size:7pt;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:2mm}
+
+/* vs */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:5mm}
+.vs-col{background:var(--black2);border:1px solid var(--line);padding:7mm;position:relative;min-height:64mm;border-radius:2mm}
+.vs-col.usdt{background:var(--black2)}
+.vs-col.afr{background:rgba(216,178,90,.10);border-color:rgba(216,178,90,.55)}
+.vs-col .vs-tag{font-size:12pt;font-weight:800;letter-spacing:2px;margin-bottom:5mm;color:var(--ink)}
+.vs-col.afr .vs-tag{color:var(--gold)}
+.vs-col ul{list-style:none;font-size:8.5pt;line-height:1.8;font-weight:300;color:var(--muted)}
+.vs-col li{padding-left:5mm;position:relative;margin-bottom:2.5mm}
+.vs-col li::before{content:'▸';position:absolute;left:0;color:var(--gold)}
+.badge-better{position:absolute;top:7mm;right:7mm;font-size:6.5pt;letter-spacing:2px;text-transform:uppercase;background:var(--gold);color:#0a0a0a;padding:2mm 3mm;font-weight:700;border-radius:999px}
+
+/* chain bar */
+.chain{display:flex;align-items:center;gap:4mm;margin-top:4mm;background:var(--black2);border:1px solid var(--line);padding:4.5mm;border-radius:2mm}
+.chain .lbl{font-size:6.5pt;letter-spacing:3px;text-transform:uppercase;color:var(--muted);flex-shrink:0;font-weight:600}
+.chain .val{font-size:8.7pt;font-weight:600;color:var(--ink)}
+.quote2{border-left:3px solid var(--gold);padding-left:5mm;margin-top:5mm}
+.quote2 p{font-size:10.5pt;color:var(--ink);font-weight:400;font-style:italic;margin:0}
+.quote2 .who{font-size:7pt;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:2mm}
 </style>
 </head>
 <body>
 
-<!-- COVER -->
+<!-- PAGE 1 — COVER -->
 <div class="page cover">
   <div class="cover-top">
     <div class="logo">AFRICOIN<span>.</span></div>
@@ -94,18 +102,18 @@ p strong{color:var(--fg);font-weight:600}
   </div>
 </div>
 
-<!-- PAGE 2 -->
-<div class="page page2">
+<!-- PAGE 2 — THE PROBLEM -->
+<div class="page">
   <div class="s-label">01 — The Problem</div>
-  <h2>AFRICA TRADES<br><span>IN MONEY IT DOESN'T OWN</span></h2>
+  <h2>Africa trades in <em>money it doesn't own</em>.</h2>
   <p>Africa holds vast wealth — gold, oil, copper, coffee — yet trades in currencies it does not control. Trade settles in the <strong>US dollar</strong>, the <strong>euro</strong>, and increasingly the <strong>Chinese yuan</strong>. A large share of African-mined gold is exported raw or smuggled out at a discount. The value Africans produce keeps leaving the continent.</p>
   <p>Local currencies across the continent — Naira, Birr, Cedi — are volatile. There is no African hard asset for Africans to save and settle with.</p>
 
   <div class="grid2">
-    <div class="card"><span class="num">01</span><h3>FOREIGN SETTLEMENT</h3><p>Intra-African and global trade priced in foreign money bears currency, sanctions, and debt-trap exposure.</p></div>
-    <div class="card"><span class="num">02</span><h3>GOLD LEAVES AFRICA</h3><p>Raw gold exported at a discount. The store of value never stays in the African economy.</p></div>
-    <div class="card"><span class="num">03</span><h3>VOLATILE CURRENCY</h3><p>Unstable local money forces reliance on foreign hard currency for savings.</p></div>
-    <div class="card"><span class="num">04</span><h3>NO AFRICAN RAIL</h3><p>No jointly-owned settlement rail exists for the continent's own trade.</p></div>
+    <div class="card"><span class="num">01</span><h3>Foreign settlement</h3><p>Intra-African and global trade priced in foreign money bears currency, sanctions, and debt-trap exposure.</p></div>
+    <div class="card"><span class="num">02</span><h3>Gold leaves Africa</h3><p>Raw gold exported at a discount. The store of value never stays in the African economy.</p></div>
+    <div class="card"><span class="num">03</span><h3>Volatile currency</h3><p>Unstable local money forces reliance on foreign hard currency for savings.</p></div>
+    <div class="card"><span class="num">04</span><h3>No African rail</h3><p>No jointly-owned settlement rail exists for the continent's own trade.</p></div>
   </div>
 
   <div class="quote">
@@ -115,10 +123,10 @@ p strong{color:var(--fg);font-weight:600}
   <div class="footer"><div>AFRICOIN</div><div>Whitepaper One-Pager</div></div>
 </div>
 
-<!-- PAGE 3 -->
-<div class="page page3">
+<!-- PAGE 3 — THE SOLUTION -->
+<div class="page">
   <div class="s-label">02 — The Solution</div>
-  <h2>THE GOLD POT<br><span>THE TRUST ENGINE</span></h2>
+  <h2>The gold pot, <em>the trust engine</em>.</h2>
 
   <div class="flow">
     <div class="step"><div class="sn">1</div><div class="st">Deposit</div></div>
@@ -138,12 +146,12 @@ p strong{color:var(--fg);font-weight:600}
     <tr><td><strong>Backing</strong></td><td>1:1, always — every coin matched by audited gold</td></tr>
     <tr><td><strong>Ownership</strong></td><td>The pot — every member holds a proportional claim</td></tr>
     <tr><td><strong>Governance</strong></td><td>Equal — one country, one vote</td></tr>
-    <tr><td><strong>Rail 1</strong></td><td>BSV — near-zero-fee retail & trade settlement</td></tr>
+    <tr><td><strong>Rail 1</strong></td><td>BSV — near-zero-fee retail &amp; trade settlement</td></tr>
     <tr><td><strong>Rail 2</strong></td><td>Ethereum — wholesale liquidity, DeFi, exchange</td></tr>
     <tr><td><strong>Vault</strong></td><td>Shanghai Gold Exchange, China + neutral hedge vault</td></tr>
   </table>
 
-  <div class="quote" style="margin-top:8mm">
+  <div class="quote" style="margin-top:7mm">
     <p>"For every AfriCoin in circulation, there is gold in the pot. Verified. On-chain. Always."</p>
     <div class="who">AfriCoin Core Principle</div>
   </div>
@@ -151,11 +159,10 @@ p strong{color:var(--fg);font-weight:600}
   <div class="footer"><div>AFRICOIN</div><div>africoin — abridge</div></div>
 </div>
 
-
 <!-- PAGE 4 — AFRICOIN vs USDT -->
-<div class="page page2">
+<div class="page">
   <div class="s-label">03 — The Difference</div>
-  <h2>AFRICOIN vs USDT<br><span>WHAT'S REALLY BEHIND THE MONEY</span></h2>
+  <h2>AfriCoin vs USDT — <em>what's really behind the money</em>.</h2>
   <p>USDT is the world's most-used stablecoin. It is pegged to the <strong>US dollar</strong>. But the dollar itself is backed by nothing — it is fiat, sustained only by trust and government decree. AfriCoin cuts through the middleman: it is backed <strong>directly by physical gold</strong>, the oldest hard money on earth.</p>
 
   <div class="vs">
@@ -190,13 +197,13 @@ p strong{color:var(--fg);font-weight:600}
   <div class="footer"><div>AFRICOIN</div><div>AfriCoin vs USDT</div></div>
 </div>
 
-<!-- PAGE 5 — CROSS-BORDER PAYMENTS + FUTURE -->
-<div class="page page3">
+<!-- PAGE 5 — CROSS-BORDER -->
+<div class="page">
   <div class="s-label">04 — Cross-Border Africa</div>
-  <h2>AFRICAN TRADE<br><span>IN AFRICAN MONEY</span></h2>
+  <h2>African trade <em>in African money</em>.</h2>
   <p><strong>Abridge</strong> is the cross-border payment layer for African currencies — settlement that moves value between African nations <strong>without losing each country's own currency</strong>. Banks keep their national money; the gold-backed AfriCoin settles the gap, quickly and at near-zero cost.</p>
 
-  <div class="flow" style="margin-top:8mm">
+  <div class="flow">
     <div class="step"><div class="sn">NGN</div><div class="st">Nigeria</div></div>
     <div class="arrow">→</div>
     <div class="step"><div class="sn">AFR</div><div class="st">AfriCoin</div></div>
@@ -206,32 +213,32 @@ p strong{color:var(--fg);font-weight:600}
 
   <div class="chain"><span class="lbl">Today</span><span class="val">Pay in your own currency — settle across borders through gold-backed AfriCoin</span></div>
 
-  <div class="quote2" style="margin-top:8mm">
+  <div class="quote2">
     <p>"Today, every African country keeps its own currency and trades freely. In the future, when Africa is fully united, one currency — gold-backed."</p>
     <div class="who">Abridge — The Path to One Africa</div>
   </div>
 
-  <div class="grid2" style="grid-template-columns:1fr 1fr">
-    <div class="card"><span class="num">NOW</span><h3>CROSS-BORDER</h3><p>Each nation keeps its currency. AfriCoin settles the trade across borders without losing national money.</p></div>
-    <div class="card"><span class="num">FUTURE</span><h3>ONE AFRICA</h3><p>When Africa unites, a single gold-backed currency for the whole continent.</p></div>
+  <div class="grid2" style="margin-top:5mm">
+    <div class="card"><span class="num">NOW</span><h3>Cross-border</h3><p>Each nation keeps its currency. AfriCoin settles the trade across borders without losing national money.</p></div>
+    <div class="card"><span class="num">FUTURE</span><h3>One Africa</h3><p>When Africa unites, a single gold-backed currency for the whole continent.</p></div>
   </div>
 
   <div class="footer"><div>AFRICOIN</div><div>Cross-Border &amp; One Africa</div></div>
 </div>
 
 <!-- PAGE 6 — THE RISK -->
-<div class="page page3">
+<div class="page">
   <div class="s-label">05 — The Risk Worth Naming</div>
-  <h2>ONE-WAY TRADE<br><span>DRAINS ONE SIDE</span></h2>
+  <h2>One-way trade <em>drains one side</em>.</h2>
   <p>Two members commit ten tonnes each. <strong>643,015 AfriCoin</strong> exist, 321,507 for each. If Ghana only ever buys from Nigeria, Ghana's coins leave and never come back. Its balance drains to zero, and the member that was meant to settle can no longer settle.</p>
 
   <div class="chain"><span class="lbl">The math</span><span class="val">10 t = 321,507 oz = 321,507 AfriCoin &middot; a $20&nbsp;M cargo = 5,543 AfriCoin at $3,608 an ounce</span></div>
 
-  <div class="grid2" style="margin-top:6mm">
-    <div class="card"><span class="num">01</span><h3>BALANCED TRADE</h3><p>A member's outflow is capped against its inflow over a period, so nobody drains.</p></div>
-    <div class="card"><span class="num">02</span><h3>RECYCLING RULE</h3><p>A share of every settlement returns to the payer's balance.</p></div>
-    <div class="card"><span class="num">03</span><h3>MORE MEMBERS</h3><p>Coins flow in many directions, so no single trade route can empty a member.</p></div>
-    <div class="card"><span class="num">04</span><h3>REDEMPTION PACING</h3><p>Notice periods and windows, so the vault cannot be emptied in one move.</p></div>
+  <div class="grid2">
+    <div class="card"><span class="num">01</span><h3>Balanced trade</h3><p>A member's outflow is capped against its inflow over a period, so nobody drains.</p></div>
+    <div class="card"><span class="num">02</span><h3>Recycling rule</h3><p>A share of every settlement returns to the payer's balance.</p></div>
+    <div class="card"><span class="num">03</span><h3>More members</h3><p>Coins flow in many directions, so no single trade route can empty a member.</p></div>
+    <div class="card"><span class="num">04</span><h3>Redemption pacing</h3><p>Notice periods and windows, so the vault cannot be emptied in one move.</p></div>
   </div>
 
   <div class="quote" style="margin-top:6mm">
