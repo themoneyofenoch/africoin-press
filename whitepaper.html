@@ -146,7 +146,9 @@ figure.fig figcaption{margin-top:7px;font-size:10.5px;color:#777;letter-spacing:
 <ul>
 <li>the tag <code>AFRICOIN-STAMP-v1</code>, a 32-byte salted attestation commitment and the Sepolia audit transaction hash. A first stamp on BSV Teratestnet (a test network) is in block 46924.</li>
 <li>a Merkle root over 1,024 commitments (<code>AFRICOIN-BATCH-v1</code>, root, count), in block 46926. One record's proof is then ten sibling hashes (320 bytes). The manifest — commitments only — is kept off-chain and reveals no record and no nonce.</li>
+<li>a second batch on 24 December (block 46932, root <code>10e5dd8a…b22c</code>, 16 leaves) that carried one full sample record end to end: keyed lookup → salted commitment → Merkle proof → BSV transaction. The verifier passed 9 of 9 checks and a tampered record failed at the commitment.</li>
 </ul>
+<p>The record lookup itself stays private. Records are found in a local keyed index by <code>HMAC(key, keyId|purpose|recordId)</code> labels, so the index stores no record id, no name and no nonce, and the key can be rotated. The index and the nonces never leave the operator's hands.</p>
 <p>A verifier takes a record and its secret nonce, rebuilds the salted commitment, walks the Merkle proof to the root, finds that root in the BSV transaction, and checks the transaction is mined. A tampered record fails. What a stamp proves is existence and integrity by a time; it does not prove the gold is in the vault, that the auditor was honest, or that a payment settled. Those remain with the auditor, the vault and the contracts.</p>
 <p>The stamps so far are on BSV's test network (Teratestnet). The retail coin on BSV is still a demo; this layer is built around the same salted commitments the vault already uses.</p>
 <hr/>
